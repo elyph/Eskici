@@ -1,0 +1,891 @@
+{
+  "appName": "Junk to Treasure",
+  "tabs": {
+    "stall": "Stall",
+    "album": "Album",
+    "settings": "Settings",
+    "progress": "Progress"
+  },
+  "hud": {
+    "day": "Day",
+    "money": "Cash",
+    "rep": "Rep",
+    "lupa": "Loupe",
+    "stock": "Stock"
+  },
+  "stall": {
+    "goal": "Next goal: {{venue}} ({{cost}}).",
+    "finished": "You own the auction house! You beat the game, keep playing if you like."
+  },
+  "buy": {
+    "title": "Morning: Sourcing",
+    "sub": "Buy cheap, check with the loupe, don't miss the treasure.",
+    "offers": "Offers ({{count}})",
+    "stock": "Stock ({{count}})",
+    "upgrades": "Upgrade",
+    "noOffers": "No more offers today.",
+    "noStock": "Nothing in stock.",
+    "inspectFor": "Inspect · {{price}}",
+    "inspected": "Inspected",
+    "buyFor": "Buy · {{price}}",
+    "market": "Market: {{lo}} – {{hi}}",
+    "value": "True value ≈ {{value}}",
+    "paid": "Paid: {{price}}",
+    "open": "Open the stall ({{count}} items)",
+    "rent": "Daily stall rent: {{price}}",
+    "level": "Lv. {{lv}}/{{max}}",
+    "maxed": "Done",
+    "broke": "Your pockets and your stall are both empty! You can't afford any offer. A friend can lend you cash: you'll pay it back with a quarter of each evening's revenue.",
+    "borrow": "Borrow from a friend · {{price}}",
+    "haggleSoft": "Small discount (−15%)",
+    "haggleHard": "Big discount (−35%)",
+    "brokeShop": "Empty till, empty shelves! The {{venue}} is too much for you now. Hand it over and step back down a level.",
+    "brokeRep": "This isn't your first rescue: you'll lose 5 reputation.",
+    "handOver": "Hand over the venue · +{{price}}",
+    "workshopLeft": "Workshop jobs: {{count}}/{{max}} (repair or clean)",
+    "repairFor": "Repair · {{price}}",
+    "cleanFor": "Clean · {{price}}",
+    "repairRisk": "Repairing a broken item doesn't always work."
+  },
+  "tags": {
+    "unseen": "Not inspected",
+    "replica": "Replica",
+    "gem": "Treasure",
+    "dusty": "Dusty −{{pct}}%"
+  },
+  "cond": [
+    "Broken",
+    "Worn",
+    "Good",
+    "Mint"
+  ],
+  "sources": {
+    "estate": {
+      "name": "House clearance",
+      "lines": [
+        "From my late grandpa's house, it all has to go.",
+        "We're moving, pay what you like.",
+        "Found it in the basement, no idea what it is.",
+        "We're clearing my mother's house, I can't bear to look.",
+        "Came out of the attic, dust included."
+      ]
+    },
+    "scrap": {
+      "name": "Rıza the scrap man",
+      "lines": [
+        "Pulled this out of the bin, seems fine.",
+        "Special price for you, don't tell anyone.",
+        "Came in last night, take a look.",
+        "It's solid, trust me.",
+        "Found it at the bottom of the van, take it."
+      ]
+    },
+    "listing": {
+      "name": "Online ad",
+      "lines": [
+        "My father's, urgent sale.",
+        "Price is negotiable.",
+        "No idea if it works.",
+        "These go for a lot online.",
+        "It looked nicer in the photo."
+      ]
+    },
+    "garage": {
+      "name": "Garage sale",
+      "lines": [
+        "Making room, take what you like.",
+        "All clean, like new.",
+        "The kids grew up, we don't need it.",
+        "My mother-in-law's stuff, it has to go now.",
+        "Discount if you take it all."
+      ]
+    },
+    "inheritance": {
+      "name": "Inheritance",
+      "lines": [
+        "My brother and I can't split it, so we're selling.",
+        "From my mother's dowry.",
+        "Nobody wanted it, you take it.",
+        "My aunt's, it has memories, but...",
+        "Need to cover the lawyer, pay what you like."
+      ]
+    },
+    "haggleOk": [
+      "Fine, {{price}}. Enjoy it.",
+      "Tough bargainer, huh. {{price}}, deal.",
+      "Go on, first sale of the day. {{price}}.",
+      "Fine, {{price}}, done."
+    ],
+    "haggleNo": [
+      "No way, that's the final price.",
+      "Nope, I know what this is worth.",
+      "This won't go cheap, sorry.",
+      "No, at that price I'd buy it myself.",
+      "Not a penny less, sorry."
+    ],
+    "offended": [
+      "Are you kidding me? Not selling!",
+      "That's an insult! I'm pulling it.",
+      "Go knock on another door, nothing for you.",
+      "That offer hurt my feelings, forget it."
+    ]
+  },
+  "upgrades": {
+    "stall": {
+      "name": "Bigger stall",
+      "desc": "+2 customers/day, +3 stock, +1 morning offer"
+    },
+    "lupa": {
+      "name": "Master loupe",
+      "desc": "+2 inspections per day"
+    },
+    "permit": {
+      "name": "City permit",
+      "desc": "No more fines from the inspector"
+    },
+    "workshop": {
+      "name": "Repair workshop",
+      "desc": "+1 daily repair/clean job"
+    }
+  },
+  "sell": {
+    "title": "Stall is open",
+    "queue": "{{count}} more customers waiting.",
+    "patience": "Patience",
+    "yourCost": "You paid",
+    "realValue": "True value",
+    "marketRange": "Market range",
+    "offer": "Customer's offer",
+    "yourPrice": "Your price",
+    "accept": "Accept · {{price}}",
+    "say": "Ask this price",
+    "tell": "Admit it's a replica",
+    "send": "Send away",
+    "next": "Next customer",
+    "endDay": "End the day",
+    "close": "Close the stall early",
+    "sold": "Sold for {{price}}!",
+    "leftAngry": "The customer stormed off.",
+    "leftCalm": "You sent the customer away.",
+    "today": "Today: {{count}} sales, {{revenue}} revenue",
+    "shout": "What?! {{price}}?",
+    "quick": "Quick counter-offer"
+  },
+  "summary": {
+    "title": "Day {{day}} is over",
+    "sub": "Stall packed up, time to count.",
+    "none": "No sales today.",
+    "revenue": "Revenue",
+    "profit": "Profit on items sold",
+    "nextDay": "New day",
+    "bankrupt": "Bankrupt! You're in debt with nothing left to sell.",
+    "restart": "Start over"
+  },
+  "events": {
+    "rent": "Stall rent: −{{amount}}",
+    "recover": "Your name at the market is slowly recovering (+{{rep}} rep)",
+    "fine": "The inspector came, fine for no permit: −{{amount}}",
+    "refund": "{{who}} came back: “This {{item}} is fake!” You refunded them (−{{amount}}, −{{rep}} rep)",
+    "viral": "{{who}} put you in a video! Tomorrow the stall will be busy (+{{rep}} rep)",
+    "shamed": "{{who}} posted you as a “rip-off seller” (−{{rep}} rep)",
+    "goal": "You saved {{amount}}! You can open your own shop!",
+    "friend": "Friendship with {{who}} grew ({{level}}/5)",
+    "gift": {
+      "cemil": "Mr. Cemil whispered: “Check the house clearance tomorrow morning, there's a treasure there.”",
+      "nermin": "Auntie Nermin told the whole market you're an honest seller (+{{rep}} rep)",
+      "ege": "Ege told the whole dorm about you: students will flood in tomorrow!"
+    },
+    "lead": "Don't forget the house clearance Mr. Cemil mentioned tomorrow morning.",
+    "ready": "You can now open the {{venue}}! Check the Progress tab.",
+    "word": "Word of your fair prices spread: {{count}} extra customers tomorrow.",
+    "greedy": "You overcharged {{count}} times today, people are grumbling (−{{rep}} rep).",
+    "debt": "You paid {{amount}} toward your friend's loan ({{left}} left).",
+    "debtDone": "You paid the last {{amount}} of the loan. Debt cleared!"
+  },
+  "notice": {
+    "stockFull": "Stall is full! Sell something or get a bigger stall.",
+    "noMoney": "Not enough money.",
+    "noStock": "Nothing on the stall! Buy something first.",
+    "noLupa": "No inspections left today.",
+    "maxed": "Already at max level.",
+    "invalid": "Can't do that right now.",
+    "gem": "TREASURE! It's a real antique!",
+    "replica": "It's a replica. Careful!",
+    "needRep": "Your reputation isn't high enough.",
+    "needGems": "Sell more treasures to collectors.",
+    "goal": "Goal done: {{name}}",
+    "moved": "Congratulations! New venue: {{venue}}",
+    "noRepair": "No workshop jobs left today.",
+    "needReserve": "You need cash left over after moving.",
+    "repaired": "Repair worked! The item is one step better.",
+    "repairFail": "The repair didn't work, money's gone.",
+    "cleaned": "Dusted off, good as new.",
+    "offended": "The seller took offense and pulled the item!",
+    "loan": "Your friend lent you money. You'll repay it from evening revenue.",
+    "downgrade": "You handed over the venue. Time to get back on your feet."
+  },
+  "album": {
+    "items": "Items",
+    "itemsHint": "{{count}}/{{total}} items discovered. The album fills up as you see them at the market.",
+    "unknown": "???",
+    "notSold": "Not sold yet",
+    "sales": "{{count}} sold · best {{price}}",
+    "foundGem": "Found a treasure",
+    "foundFake": "Seen a replica",
+    "customers": "Customers",
+    "customersHint": "You've met {{count}}/{{total}} customer types.",
+    "unmet": "Not met yet. Open the stall, maybe they'll come by.",
+    "budget": "Budget",
+    "patience": "Patience"
+  },
+  "categories": {
+    "watch": "Clocks & trinkets",
+    "music": "Music & electronics",
+    "home": "Household",
+    "toy": "Toys & collectibles"
+  },
+  "rarity": {
+    "common": "Common",
+    "rare": "Rare",
+    "treasure": "Treasure",
+    "suspect": "Suspect",
+    "surprise": "Surprise"
+  },
+  "levels": {
+    "low": "Low",
+    "mid": "Medium",
+    "high": "High"
+  },
+  "expressions": {
+    "angry": "Angry",
+    "happy": "Convinced",
+    "shocked": "Shocked"
+  },
+  "items": {
+    "saat": "Wind-up desk clock",
+    "cepsaati": "Gold pocket watch",
+    "guguklu": "Cuckoo clock",
+    "tespih": "Amber prayer beads",
+    "gozluk": "Round-frame glasses",
+    "nazar": "Evil eye bead",
+    "mucevher": "Jewelry box",
+    "gramofon": "Gramophone",
+    "plak": "Vinyl record",
+    "radyo": "Tube radio",
+    "kaset": "Cassette",
+    "telefon": "Rotary phone",
+    "kamera": "Film camera",
+    "konsol": "Retro game console",
+    "durbun": "Military binoculars",
+    "vazo": "Porcelain vase",
+    "semaver": "Brass samovar",
+    "ayna": "Gilded mirror",
+    "lamba": "Oil lamp",
+    "samdan": "Brass candlestick",
+    "cezve": "Copper coffee pot",
+    "caydanlik": "Enamel teapot",
+    "cay": "Tulip tea glass",
+    "utu": "Charcoal iron",
+    "zil": "Brass door bell",
+    "sepet": "Wicker basket",
+    "saksi": "Potted geranium",
+    "araba": "Tin toy car",
+    "robot": "Wind-up robot",
+    "tavla": "Pearl inlay backgammon",
+    "kitap": "Old bound book",
+    "daktilo": "Typewriter",
+    "pipo": "Pipe",
+    "kilim": "Handwoven kilim",
+    "pikap": "Suitcase record player",
+    "pusula": "Brass compass",
+    "tablo": "Oil painting",
+    "madalya": "Old medal",
+    "heykel": "Bronze bust"
+  },
+  "customers": {
+    "aunt": {
+      "name": "Auntie",
+      "line": "What's your last price, dear?",
+      "names": [
+        "Auntie Fatma",
+        "Auntie Nermin",
+        "Auntie Hayriye",
+        "Sister Saadet"
+      ]
+    },
+    "student": {
+      "name": "Student",
+      "line": "Can't you do 50? I'm a student.",
+      "names": [
+        "Ege",
+        "Zeynep",
+        "Berk",
+        "Defne"
+      ]
+    },
+    "dealer": {
+      "name": "Dealer",
+      "line": "Nobody buys this, I'm doing you a favor.",
+      "names": [
+        "Selim the antiquarian",
+        "Kemal the scrapper",
+        "Necdet the broker"
+      ]
+    },
+    "tourist": {
+      "name": "Tourist",
+      "line": "How much? Çok güzel!",
+      "names": [
+        "Hans",
+        "Emily",
+        "Lucas",
+        "Sofia"
+      ]
+    },
+    "collector": {
+      "name": "Collector",
+      "line": "This stamp... it's first series.",
+      "names": [
+        "Mr. Cemil the collector",
+        "Ms. Leyla the auctioneer",
+        "Professor Orhan"
+      ]
+    },
+    "influencer": {
+      "name": "Influencer",
+      "line": "Let's film a video, give me a discount?",
+      "names": [
+        "@gezgin.deniz",
+        "@vintage.ece",
+        "@pazar.turu"
+      ]
+    },
+    "decorator": {
+      "name": "Interior designer",
+      "line": "This would be perfect in a living room.",
+      "names": [
+        "Selin the designer",
+        "Kerem the stylist",
+        "Aslı the decorator",
+        "Bora the architect"
+      ]
+    },
+    "curator": {
+      "name": "Museum curator",
+      "line": "We could put this in an exhibition.",
+      "names": [
+        "Curator Dr. Nesrin",
+        "Museum director Hakan",
+        "Dr. Ayten, specialist"
+      ]
+    }
+  },
+  "talk": {
+    "any": {
+      "bye": [
+        "Alright, have a good day.",
+        "Okay, another time.",
+        "Let me think about it.",
+        "I'll look around a bit more.",
+        "Not meant to be.",
+        "Alright, good luck."
+      ],
+      "honest": [
+        "Thanks for being honest, I respect that. Then I'll give {{price}}, it'll look nice on a shelf.",
+        "What an honest seller! I'll give {{price}}, happily.",
+        "Good of you to say. Then {{price}}.",
+        "Sellers like you are rare. {{price}}, as decoration."
+      ]
+    },
+    "aunt": {
+      "open": [
+        "How much is this, dear? I'll give {{price}}, that's plenty.",
+        "In my day these cost pennies. {{price}}, alright?",
+        "It's for my grandson, make it {{price}} and get my blessing.",
+        "How much, sweetie? I say {{price}}, you think about the rest.",
+        "My neighbor had one of these. {{price}}?",
+        "It's for a dowry chest. {{price}}, dear?"
+      ],
+      "up": [
+        "Fine, fine, {{price}}, not a lira more.",
+        "Oh, aren't you stubborn. {{price}}?",
+        "I live on a pension, dear. {{price}}.",
+        "I'm a market girl myself, {{price}}, deal?",
+        "Fine, {{price}}, but throw in a bag.",
+        "For your grandma's sake, {{price}}. Done."
+      ],
+      "mad": [
+        "Good grief! I could buy gold for that!",
+        "Shame on you! I'm going to the next stall.",
+        "Shame! I'm old enough to be your mother!",
+        "At that price they should put it in a museum.",
+        "My my, the market isn't what it used to be.",
+        "My blood pressure went up hearing that, I'm off."
+      ],
+      "ok": [
+        "Good luck with your business, dear.",
+        "May your earnings grow, sweetie.",
+        "There you go, may it bring you luck.",
+        "I'll show my daughter-in-law, she'll love it.",
+        "You're a good kid, I'll be back.",
+        "Bless your hands, dear."
+      ]
+    },
+    "student": {
+      "open": [
+        "This is so aesthetic, {{price}} okay?",
+        "My grant hasn't come in yet, {{price}}?",
+        "For my room, I've got {{price}}.",
+        "My budget is {{price}}, I'll buy you tea later.",
+        "Is this vintage? {{price}}?",
+        "Splitting it with my flatmates, we can do {{price}}."
+      ],
+      "up": [
+        "Okay, {{price}} final, my wallet is crying.",
+        "I'll skip lunch, {{price}}?",
+        "Okay, {{price}}, I'll owe the canteen.",
+        "{{price}}, final. If mom asks, it's a gift.",
+        "I've got {{price}} left on my card, I swear.",
+        "{{price}}, and I promise I'll come back next month."
+      ],
+      "mad": [
+        "I could eat pasta for 3 months with that, thanks.",
+        "I'll pass.",
+        "I could pay rent with that.",
+        "That price hurt more than a spoiler.",
+        "Fine, I'll check online.",
+        "You'd do this to a student?"
+      ],
+      "ok": [
+        "Legendary, thanks!",
+        "Posting this to my story!",
+        "You're the best.",
+        "Everyone's going to ask about this.",
+        "It'll go perfectly with my outfit.",
+        "Thanks, I'll tag you."
+      ]
+    },
+    "dealer": {
+      "open": [
+        "Who'd buy this, friend? {{price}}, just as a favor.",
+        "I've got ten of these. {{price}}, cash.",
+        "Goods are right here, {{price}}, think about it.",
+        "Nobody buys these, friend. {{price}}, as a favor.",
+        "It's beat up. {{price}}, tops.",
+        "I've no room in the shop, but {{price}}."
+      ],
+      "up": [
+        "Fine, friend, {{price}}. I need to earn my bread too.",
+        "{{price}}. That's final, I swear.",
+        "Fine, {{price}}. Tea's on me.",
+        "At {{price}} I lose money, but okay.",
+        "{{price}}, without blinking.",
+        "You're like a brother, {{price}}."
+      ],
+      "mad": [
+        "You don't know this business, friend.",
+        "Sell it at that price then, I'll watch.",
+        "Apprentice or master? Hard to tell.",
+        "With that attitude you'll never have a shop.",
+        "Good luck, I'm checking next door.",
+        "You'll see that price in your dreams, friend."
+      ],
+      "ok": [
+        "Deal, we shook on it.",
+        "Bless you, I'll be back.",
+        "Done, we're good.",
+        "A deal's a deal.",
+        "I'll put it in my shop, we'll see.",
+        "Call me if you get more stuff."
+      ]
+    },
+    "tourist": {
+      "open": [
+        "Hello! Very nice! {{price}} lira, okay?",
+        "Ooh, authentic! I give {{price}}?",
+        "Is this antique? {{price}}, yes?",
+        "My wife will love it! {{price}} lira?",
+        "Çok güzel! {{price}}, please?",
+        "For my house in Berlin! {{price}}?"
+      ],
+      "up": [
+        "Hmm... {{price}}, final, okay?",
+        "Okay okay, {{price}}!",
+        "Hmm... {{price}}, my last offer, promise!",
+        "Haggling, yes? I'm learning! {{price}}!",
+        "{{price}}, and I take a photo with you.",
+        "Okay, {{price}}, because you are nice."
+      ],
+      "mad": [
+        "Too expensive, sorry!",
+        "No no, thank you!",
+        "My guidebook says cheaper!",
+        "Hmm, no. Bye bye!",
+        "Expensive! Çok pahalı!",
+        "I'll go to the Grand Bazaar then."
+      ],
+      "ok": [
+        "Teşekkürler! Çok güzel!",
+        "Wonderful, thank you!",
+        "Perfect souvenir!",
+        "Thank you, my friend!",
+        "I'll tell everyone back home!",
+        "Çok teşekkür ederim!"
+      ]
+    },
+    "collector": {
+      "open": [
+        "Hmm, an interesting piece. I offer {{price}}.",
+        "I've been looking for one of these. {{price}}?",
+        "Let's look at the condition... {{price}} seems fair.",
+        "Craftsmanship from this period is rare. I offer {{price}}.",
+        "My archive was missing one. {{price}}?",
+        "The hallmark is faded, but {{price}}."
+      ],
+      "up": [
+        "Very well, {{price}}. But that's my last offer.",
+        "You clearly know its worth. {{price}}.",
+        "Very well, {{price}}. You clearly enjoy haggling.",
+        "{{price}}, but my collection budget is limited.",
+        "Let's stretch a bit: {{price}}.",
+        "I don't want to miss this one. {{price}}."
+      ],
+      "mad": [
+        "You don't know the market. Good day.",
+        "That price can't be serious.",
+        "Only a museum would pay that.",
+        "That's no way to talk to a serious collector.",
+        "Disappointing. Good day.",
+        "I can find three of these for that price."
+      ],
+      "ok": [
+        "Excellent, it will suit my collection.",
+        "A fine purchase.",
+        "I'll prepare its certificate, wonderful.",
+        "I haven't been this happy in ages.",
+        "A pleasure doing business.",
+        "Maybe one day I'll donate it to a museum."
+      ],
+      "replica": [
+        "This is a replica, obviously. I'll give {{price}} for it.",
+        "Fake patina, fresh solder. {{price}}, that's it.",
+        "A nice copy, but a copy. {{price}}.",
+        "You can't fool me. It's a replica, {{price}}."
+      ],
+      "gem": [
+        "Good heavens... is this real? I'll pay {{price}}, right now!",
+        "This... this is real! {{price}}, my hands are shaking.",
+        "I've searched for this for years! {{price}}, now.",
+        "A museum piece! {{price}}, no haggling."
+      ]
+    },
+    "influencer": {
+      "open": [
+        "Hi! The camera's rolling, by the way. {{price}}, okay?",
+        "My followers will love this! {{price}}?",
+        "Hey hey! We're live. {{price}}?",
+        "This is so #vintage! {{price}}?",
+        "My followers say buy it, {{price}}?",
+        "This would go great with my look. {{price}}?"
+      ],
+      "up": [
+        "Hmm okay, {{price}}, but say nice things on camera.",
+        "{{price}} final, or I'll film you as a “rip-off seller”.",
+        "Okay {{price}}, but I'll hype you in my story.",
+        "{{price}}, the comments are so sweet.",
+        "Fine, {{price}}, we'll call it an ad.",
+        "{{price}}, but smile, we're recording."
+      ],
+      "mad": [
+        "This is so going in the video!",
+        "Too pricey, I'm telling my followers.",
+        "Unfollow! I'm telling everyone!",
+        "This stall is a total #ripoff.",
+        "Red flag in my story.",
+        "My followers need to hear this price!"
+      ],
+      "ok": [
+        "You're awesome! Tagging you in the video.",
+        "This stall is legendary, I'll recommend it to everyone!",
+        "They're going to love this video!",
+        "You're going in my highlights!",
+        "Link in bio!",
+        "This stall is going viral!"
+      ]
+    },
+    "decorator": {
+      "open": [
+        "Perfect for my client's living room. I'll give {{price}}.",
+        "The color palette is spot on. {{price}}?",
+        "I'm sourcing for a boutique hotel. {{price}}?",
+        "Needs a little restoring, so {{price}}.",
+        "This piece completes the space. {{price}}?",
+        "My project budget is fixed: {{price}}."
+      ],
+      "up": [
+        "Okay, {{price}}. My client will love it.",
+        "{{price}}, but I need a receipt.",
+        "Fine, {{price}}. It saves the concept.",
+        "Say {{price}}, I have two more pieces in mind.",
+        "Hmm, {{price}}, that's my budget.",
+        "{{price}}, because it really is lovely."
+      ],
+      "mad": [
+        "I could have a new one made for that.",
+        "We're over budget, sorry.",
+        "I can't explain that to my client.",
+        "That price ruined the aesthetic.",
+        "I'll try another flea market.",
+        "No, thank you."
+      ],
+      "ok": [
+        "Great, I'll arrange shipping.",
+        "It'll suit the project perfectly.",
+        "Here's my card, I'll buy again.",
+        "A perfect touch.",
+        "My client will be thrilled.",
+        "Lovely doing business."
+      ]
+    },
+    "curator": {
+      "open": [
+        "We're acquiring for the museum. I can offer {{price}}.",
+        "No inventory record, but interesting. {{price}}?",
+        "Fits the period. {{price}}.",
+        "It would suit our exhibition. Is {{price}} acceptable?",
+        "I'll need it examined, but for now {{price}}.",
+        "Our donors would love this. {{price}}?"
+      ],
+      "up": [
+        "I can get the board to approve {{price}}.",
+        "{{price}}, a public budget only stretches so far.",
+        "Very well, {{price}}. It will be on record.",
+        "{{price}}, and your name goes in the catalogue.",
+        "Finally, {{price}}.",
+        "{{price}}, think of it as a gift to history."
+      ],
+      "mad": [
+        "This is a museum, not an auction.",
+        "Offers above our budget can't be considered.",
+        "A pity, it was a fine piece.",
+        "I can't take that price to the board.",
+        "Good day, we'll look at other collections.",
+        "That's simply not ethical."
+      ],
+      "ok": [
+        "It will be exhibited with your name.",
+        "Entering the inventory, thank you.",
+        "A wonderful contribution.",
+        "Our restoration team will be delighted.",
+        "This piece will live another century.",
+        "We'd love to work with you again."
+      ],
+      "replica": [
+        "It's a reproduction. Not museum grade, but I can give {{price}}.",
+        "No analysis needed, it's a replica. {{price}}.",
+        "It has decorative value: {{price}}."
+      ],
+      "gem": [
+        "Incredible... one of the lost pieces! {{price}}, right now.",
+        "This belongs in a museum. I offer {{price}}.",
+        "This could be the find of my life! {{price}}!"
+      ]
+    }
+  },
+  "settings": {
+    "language": "Language",
+    "system": "Device language",
+    "version": "Version {{version}}",
+    "save": "Save",
+    "reset": "Reset save",
+    "resetConfirm": "Are you sure? Tap again to delete.",
+    "resetDone": "New game started.",
+    "sound": "Sound effects",
+    "music": "Music",
+    "haptics": "Vibration",
+    "intro": "Show the guide again",
+    "on": "On",
+    "off": "Off",
+    "audio": "Sound & vibration",
+    "title": "Back to title screen"
+  },
+  "today": {
+    "title": "Today",
+    "rain": "It's raining: few customers will come.",
+    "holiday": "It's a holiday! The market is busy and people are generous.",
+    "trend": "{{category}} are in fashion: they sell for more ({{days}} more days).",
+    "regular": "Someone you know is dropping by. They'll be your first customer.",
+    "auction": "Storage auction today!",
+    "ready": "Everything is ready for the {{venue}}! Move from the Progress tab."
+  },
+  "regulars": {
+    "title": "Regulars",
+    "hint": "Sell at fair prices to build friendship. Best friends have a surprise for you.",
+    "unknown": "Not met yet.",
+    "cemil": {
+      "name": "Mr. Cemil the collector",
+      "when": "Drops by every 7 days, loves clocks and trinkets.",
+      "story": [
+        "Hello, young man. I collect clocks, I'll give {{price}} for this.",
+        "I'm back. The clock I bought is in my display case now. {{price}} for this one.",
+        "My late father was a watchmaker, you know. {{price}} for this piece.",
+        "I trust your stall now. {{price}}, no haggling.",
+        "Shall I tell you a secret? One day I will. For now, {{price}}.",
+        "My friend! {{price}} again, with pleasure."
+      ]
+    },
+    "nermin": {
+      "name": "Auntie Nermin",
+      "when": "Comes every 3 days, looks for household items.",
+      "story": [
+        "How much is this, dear? It's for my daughter-in-law, {{price}}?",
+        "Me again! She loved the last one. I'll give {{price}} for this.",
+        "My son is back from the army, I want something for the house. {{price}}?",
+        "I brought you börek, eat it while it's warm. And {{price}} for this.",
+        "I tell all the neighbors about you. {{price}}, okay sweetie?",
+        "You're like my own child now. {{price}}, enjoy it."
+      ]
+    },
+    "ege": {
+      "name": "Ege the student",
+      "when": "Drops by now and then, loves music and toys.",
+      "story": [
+        "Hey, this is so cool. I've got {{price}}.",
+        "Me again! My flatmates loved the last thing. {{price}}?",
+        "Finals are coming but I couldn't resist. {{price}}?",
+        "I tagged you in my story, did you see? I'll give {{price}}.",
+        "Everyone in my department wants to shop here. {{price}}?",
+        "Buddy! Take {{price}}, keep the change. I'll bring my friends."
+      ]
+    }
+  },
+  "auction": {
+    "tab": "Auction",
+    "title": "Storage auction",
+    "sub": "You buy the locked unit without seeing inside. Only one thing is visible through the gap.",
+    "theme": {
+      "antique": "An old antique dealer's storage",
+      "household": "Household storage",
+      "mixed": "Mixed storage"
+    },
+    "size": {
+      "small": "Small unit ({{count}} pieces)",
+      "medium": "Medium unit ({{count}} pieces)",
+      "large": "Large unit ({{count}} pieces)"
+    },
+    "peek": "Visible through the door: {{item}}",
+    "bid": "Current bid",
+    "leaderYou": "You're leading",
+    "leaderRival": "{{rival}} is leading",
+    "raise": "Raise · {{price}}",
+    "pass": "Drop out",
+    "won": "The unit is yours! You paid {{price}}, {{count}} pieces added to stock. Inspect them and start selling.",
+    "lost": "{{rival}} won the unit ({{price}}).",
+    "contents": "What was inside:",
+    "rivals": [
+      "Kemal the scrapper",
+      "Selim the antiquarian",
+      "Necdet the broker",
+      "Leyla the auctioneer"
+    ]
+  },
+  "venues": {
+    "stall": {
+      "name": "Flea market stall",
+      "desc": "Where it all began. Open air: rain scares customers off."
+    },
+    "shop": {
+      "name": "Covered bazaar shop",
+      "desc": "Indoors, rain is no problem. More customers, more valuable goods."
+    },
+    "antique": {
+      "name": "Antique store",
+      "desc": "Collectors at your door. Goods and prices one level up."
+    },
+    "house": {
+      "name": "Auction house",
+      "desc": "The biggest auction house in town. The final stop."
+    }
+  },
+  "progress": {
+    "venues": "Venue",
+    "goals": "Milestones",
+    "current": "You are here",
+    "locked": "Locked",
+    "needMoney": "Money: {{cost}}",
+    "needRep": "Reputation: {{rep}}",
+    "needGems": "Treasures sold to collectors: {{gems}}",
+    "move": "Move · {{cost}}",
+    "moveOnlyMorning": "Wait for the morning to move.",
+    "rent": "Rent: {{rent}}/day",
+    "goalsHint": "{{count}}/{{total}} goals done.",
+    "rewardMoney": "+{{money}}",
+    "rewardRep": "+{{rep}} rep",
+    "finished": "You own the auction house! You beat the game. Keep playing if you like.",
+    "stats": "Trader report card",
+    "statDays": "Days played",
+    "statSold": "Items sold",
+    "statGems": "Treasures found",
+    "statBest": "Best day profit",
+    "statAuctions": "Auctions won",
+    "needReserve": "Left in the till after moving: {{reserve}} (total {{total}})"
+  },
+  "goals": {
+    "firstSale": "Make your first sale",
+    "firstGem": "Find a treasure with the loupe",
+    "replicas3": "Catch 3 replicas",
+    "auctionWin": "Win a storage auction",
+    "sales25": "Sell 25 items",
+    "bigDay": "Make 1,000₺ profit in one day",
+    "collectorGem": "Sell a treasure to a collector",
+    "bestFriend": "Become best friends with a regular",
+    "album20": "Discover 20 items in the album",
+    "rep80": "Reach 80 reputation",
+    "firstRepair": "Repair an item in the workshop",
+    "deals5": "Talk sellers down 5 times",
+    "fairDay": "Make 3 fair sales in one day",
+    "repairs10": "Repair 10 items",
+    "movedShop": "Move into your own shop"
+  },
+  "intro": {
+    "welcome": {
+      "title": "Welcome!",
+      "body": "You start at the flea market with 1,500₺ and a tiny stall. Your goal: dig treasure out of junk and open your own shop."
+    },
+    "buy": {
+      "title": "Morning: sourcing",
+      "body": "Sellers don't know what their items are really worth. Inspect with the loupe (costs money): broken, replica or treasure? A collector will spot a treasure you didn't inspect, and won't tell you."
+    },
+    "haggle": {
+      "title": "Daytime: haggling",
+      "body": "The customer makes an offer. Accept or name your price. Ask more than they can pay and they may storm off. Overcharging hurts your reputation, fair deals bring more customers the next day."
+    },
+    "grow": {
+      "title": "Evening and beyond",
+      "body": "Pay the rent and count your earnings. Save up and open a shop in the covered bazaar. Regulars, storage auctions and surprises await."
+    },
+    "next": "Next",
+    "back": "Back",
+    "skip": "Skip",
+    "start": "Let's go!"
+  },
+  "reveal": {
+    "title": "TREASURE!",
+    "value": "True value",
+    "paid": "Price: {{price}}",
+    "times": "{{count}} times the price!",
+    "tip": "Without inspecting, a collector would have spotted it and kept quiet. Now you know what it's worth.",
+    "ok": "Awesome!"
+  },
+  "title": {
+    "kicker": "JUNK DEALER",
+    "tagline": "Dig treasure out of junk, haggle, open your own shop.",
+    "saved": "Saved game",
+    "summary": "Day {{day}} · {{money}} · {{venue}}",
+    "continue": "Continue",
+    "start": "Start playing",
+    "new": "New game",
+    "newConfirm": "Sure? Your save will be deleted, tap again",
+    "howTo": "How to play"
+  }
+}

@@ -1,0 +1,891 @@
+{
+  "appName": "Hurdadan Hazineye",
+  "tabs": {
+    "stall": "Tezgah",
+    "album": "Albüm",
+    "settings": "Ayarlar",
+    "progress": "İlerleme"
+  },
+  "hud": {
+    "day": "Gün",
+    "money": "Kasa",
+    "rep": "İtibar",
+    "lupa": "Lupa",
+    "stock": "Stok"
+  },
+  "stall": {
+    "goal": "Sıradaki hedef: {{venue}} ({{cost}}).",
+    "finished": "Müzayede evinin sahibisin! Oyunu bitirdin, istersen devam et."
+  },
+  "buy": {
+    "title": "Sabah: Mal toplama",
+    "sub": "Ucuza al, lupayla incele, hazineyi kaçırma.",
+    "offers": "Teklifler ({{count}})",
+    "stock": "Stok ({{count}})",
+    "upgrades": "Geliştir",
+    "noOffers": "Bugünlük teklif kalmadı.",
+    "noStock": "Stokta mal yok.",
+    "inspectFor": "İncele · {{price}}",
+    "inspected": "İncelendi",
+    "buyFor": "Al · {{price}}",
+    "market": "Piyasa: {{lo}} – {{hi}}",
+    "value": "Gerçek değer ≈ {{value}}",
+    "paid": "Alış: {{price}}",
+    "open": "Tezgahı aç ({{count}} mal)",
+    "rent": "Günlük tezgah kirası: {{price}}",
+    "level": "Sv. {{lv}}/{{max}}",
+    "maxed": "Tamam",
+    "broke": "Cebin boş, tezgahın da! Hiçbir teklife paran yetmiyor. Bir dost borç verebilir: borcu her akşam cironun dörtte biriyle ödersin.",
+    "borrow": "Dosttan borç al · {{price}}",
+    "haggleSoft": "Biraz indir (−%15)",
+    "haggleHard": "Çok indir (−%35)",
+    "brokeShop": "Kasa boş, raflar boş! {{venue}} artık sana büyük geliyor. Mekanı devredip bir alt basamağa dönebilirsin.",
+    "brokeRep": "Bu ilk yardımın değil: itibarın 5 düşecek.",
+    "handOver": "Mekanı devret · +{{price}}",
+    "workshopLeft": "Atölye hakkı: {{count}}/{{max}} (tamir ya da temizlik)",
+    "repairFor": "Tamir et · {{price}}",
+    "cleanFor": "Temizle · {{price}}",
+    "repairRisk": "Kırık malın tamiri bazen tutmaz."
+  },
+  "tags": {
+    "unseen": "İncelenmedi",
+    "replica": "Replika",
+    "gem": "Hazine",
+    "dusty": "Tozlu −%{{pct}}"
+  },
+  "cond": [
+    "Kırık",
+    "Yıpranmış",
+    "İyi",
+    "Kusursuz"
+  ],
+  "sources": {
+    "estate": {
+      "name": "Ev boşaltma",
+      "lines": [
+        "Rahmetli dedemin evinden, hepsi gidecek.",
+        "Taşınıyoruz, ne verirsen.",
+        "Bodrumda buldum, bilmiyorum ne olduğunu.",
+        "Annemin evini boşaltıyoruz, bakmaya kıyamıyorum.",
+        "Tavan arasından çıktı, tozuyla beraber al."
+      ]
+    },
+    "scrap": {
+      "name": "Hurdacı Rıza",
+      "lines": [
+        "Abi bunu çöpten çıkardım, sağlam gibi.",
+        "Sana özel fiyat, kimseye söyleme.",
+        "Dün akşam geldi bu, bak bak.",
+        "Abi bu sağlamdır, bende hata olmaz.",
+        "Kamyonetin dibinde buldum, al gitsin."
+      ]
+    },
+    "listing": {
+      "name": "İlan",
+      "lines": [
+        "Babamdan kaldı, acil satılık.",
+        "Pazarlık payı vardır.",
+        "Çalışıp çalışmadığını bilmiyorum.",
+        "Bunun benzeri internette çok pahalı.",
+        "Fotoğrafta daha güzel görünüyordu."
+      ]
+    },
+    "garage": {
+      "name": "Garaj satışı",
+      "lines": [
+        "Yer açıyoruz, beğendiğini al.",
+        "Hepsi temiz, kullanılmamış gibi.",
+        "Çocuklar büyüdü, gerek kalmadı.",
+        "Kayınvalidemin eşyası, acil gitmesi lazım.",
+        "Hepsini birden alana indirim."
+      ]
+    },
+    "inheritance": {
+      "name": "Miras kalanlar",
+      "lines": [
+        "Kardeşimle bölüşemedik, satıp parayı bölücez.",
+        "Annemin çeyizinden.",
+        "Kimse istemedi, sen al.",
+        "Halamdan kaldı, anısı var ama...",
+        "Avukat masrafı çıksın, ne verirsen."
+      ]
+    },
+    "haggleOk": [
+      "Tamam be, {{price}} olsun. Hayrını gör.",
+      "Sen de amma pazarlıkçıymışsın. {{price}}, tamam.",
+      "Hadi, siftah benden. {{price}}.",
+      "İnadına {{price}}, kapat."
+    ],
+    "haggleNo": [
+      "Olmaz abi, o fiyat son.",
+      "Yok yok, ben bunu iyi biliyorum.",
+      "Ucuza gitmez bu, kusura bakma.",
+      "Yok abi, bu fiyata ben alırım.",
+      "Bir kuruş inmez, kusura bakma."
+    ],
+    "offended": [
+      "Sen benimle dalga mı geçiyorsun? Satmıyorum!",
+      "Hakaret gibi teklif! Malı geri çekiyorum.",
+      "Git başka kapıya, sana mal yok.",
+      "Bu teklifi duyunca kırıldım, vazgeçtim."
+    ]
+  },
+  "upgrades": {
+    "stall": {
+      "name": "Büyük tezgah",
+      "desc": "+2 müşteri/gün, +3 stok, +1 sabah teklifi"
+    },
+    "lupa": {
+      "name": "Usta lupası",
+      "desc": "+2 günlük inceleme hakkı"
+    },
+    "permit": {
+      "name": "Belediye ruhsatı",
+      "desc": "Zabıta artık ceza yazmaz"
+    },
+    "workshop": {
+      "name": "Tamir atölyesi",
+      "desc": "+1 günlük tamir/temizlik hakkı"
+    }
+  },
+  "sell": {
+    "title": "Pazar kuruldu",
+    "queue": "Sırada {{count}} müşteri daha var.",
+    "patience": "Sabır",
+    "yourCost": "Alış fiyatın",
+    "realValue": "Gerçek değer",
+    "marketRange": "Piyasa aralığı",
+    "offer": "Müşterinin teklifi",
+    "yourPrice": "Senin fiyatın",
+    "accept": "Kabul · {{price}}",
+    "say": "Bu fiyatı söyle",
+    "tell": "Replika olduğunu söyle",
+    "send": "Gönder",
+    "next": "Sıradaki müşteri",
+    "endDay": "Günü bitir",
+    "close": "Tezgahı erken kapat",
+    "sold": "{{price}} karşılığında sattın!",
+    "leftAngry": "Müşteri kızıp gitti.",
+    "leftCalm": "Müşteriyi gönderdin.",
+    "today": "Bugün: {{count}} satış, {{revenue}} ciro",
+    "shout": "Ne?! {{price}} mi?",
+    "quick": "Hızlı fiyat söyle"
+  },
+  "summary": {
+    "title": "Gün {{day}} bitti",
+    "sub": "Tezgahı topladın, hesap zamanı.",
+    "none": "Bugün hiç satış yapamadın.",
+    "revenue": "Ciro",
+    "profit": "Satılan malların kârı",
+    "nextDay": "Yeni gün",
+    "bankrupt": "Batan esnaf! Borca girdin ve elinde mal kalmadı.",
+    "restart": "Baştan başla"
+  },
+  "events": {
+    "rent": "Tezgah kirası: −{{amount}}",
+    "recover": "Pazarda adın yavaş yavaş düzeliyor (+{{rep}} itibar)",
+    "fine": "Zabıta geldi, ruhsatsız tezgah cezası: −{{amount}}",
+    "refund": "{{who}} geri geldi: “Bu {{item}} sahteymiş!” Parasını iade ettin (−{{amount}}, −{{rep}} itibar)",
+    "viral": "{{who}} seni videosuna koydu! Yarın tezgah kalabalık olacak (+{{rep}} itibar)",
+    "shamed": "{{who}} seni “kazıkçı esnaf” diye paylaştı (−{{rep}} itibar)",
+    "goal": "{{amount}} biriktirdin! Kendi dükkanını açabilirsin!",
+    "friend": "{{who}} ile dostluk arttı ({{level}}/5)",
+    "gift": {
+      "cemil": "Cemil Bey kulağına fısıldadı: “Yarın sabah bir ev boşaltmasına bak, orada bir hazine var.”",
+      "nermin": "Nermin Teyze bütün pazara senin dürüst esnaf olduğunu anlattı (+{{rep}} itibar)",
+      "ege": "Ege bütün yurda seni anlattı: yarın gençler akın edecek!"
+    },
+    "lead": "Yarın sabah Cemil Bey'in dediği ev boşaltmasına bakmayı unutma.",
+    "ready": "Artık {{venue}} açabilirsin! İlerleme sekmesine bak.",
+    "word": "Adil satışların duyuldu: yarın {{count}} ek müşteri gelecek.",
+    "greedy": "Bugün {{count}} kez kazık sattın, millet söyleniyor (−{{rep}} itibar).",
+    "debt": "Dost borcuna {{amount}} ödedin (kalan {{left}}).",
+    "debtDone": "Dost borcunun son {{amount}} kısmını ödedin. Borç bitti!"
+  },
+  "notice": {
+    "stockFull": "Tezgah dolu! Önce satış yap ya da tezgahı büyüt.",
+    "noMoney": "Paran yetmiyor.",
+    "noStock": "Tezgahta mal yok! Önce bir şeyler al.",
+    "noLupa": "Bugünlük lupa hakkın bitti.",
+    "maxed": "Bu zaten en üst seviyede.",
+    "invalid": "Bu şu an yapılamaz.",
+    "gem": "HAZİNE! Bu gerçek bir antika çıktı!",
+    "replica": "Replika çıktı. Dikkat!",
+    "needRep": "İtibarın yetmiyor.",
+    "needGems": "Koleksiyoncuya daha çok hazine satmalısın.",
+    "goal": "Hedef tamam: {{name}}",
+    "moved": "Hayırlı olsun! Yeni mekan: {{venue}}",
+    "noRepair": "Bugünlük atölye hakkın bitti.",
+    "needReserve": "Taşınınca kasada yedek para kalmalı.",
+    "repaired": "Tamir tuttu! Mal bir basamak iyileşti.",
+    "repairFail": "Tamir tutmadı, para gitti.",
+    "cleaned": "Tozunu aldın, pırıl pırıl oldu.",
+    "offended": "Satıcı alındı, malı geri çekti!",
+    "loan": "Dostun borç verdi. Borcu akşamları cirodan ödeyeceksin.",
+    "downgrade": "Mekanı devrettin. Yeniden toparlanma zamanı."
+  },
+  "album": {
+    "items": "Eşyalar",
+    "itemsHint": "{{count}}/{{total}} eşya keşfedildi. Pazarda gördükçe albüm dolar.",
+    "unknown": "???",
+    "notSold": "Henüz satmadın",
+    "sales": "{{count}} satış · en iyi {{price}}",
+    "foundGem": "Hazine buldun",
+    "foundFake": "Replikasını gördün",
+    "customers": "Müşteriler",
+    "customersHint": "{{count}}/{{total}} müşteri tipiyle tanıştın.",
+    "unmet": "Henüz tanışmadın. Tezgahı aç, belki gelir.",
+    "budget": "Bütçe",
+    "patience": "Sabır"
+  },
+  "categories": {
+    "watch": "Saat ve takı",
+    "music": "Müzik ve elektronik",
+    "home": "Ev eşyası",
+    "toy": "Oyuncak ve koleksiyon"
+  },
+  "rarity": {
+    "common": "Yaygın",
+    "rare": "Nadir",
+    "treasure": "Hazine",
+    "suspect": "Şüpheli",
+    "surprise": "Sürpriz"
+  },
+  "levels": {
+    "low": "Düşük",
+    "mid": "Orta",
+    "high": "Yüksek"
+  },
+  "expressions": {
+    "angry": "Kızgın",
+    "happy": "İkna oldu",
+    "shocked": "Şaşkın"
+  },
+  "items": {
+    "saat": "Kurmalı masa saati",
+    "cepsaati": "Altın cep saati",
+    "guguklu": "Guguklu duvar saati",
+    "tespih": "Kehribar tespih",
+    "gozluk": "Yuvarlak çerçeve gözlük",
+    "nazar": "Nazar boncuğu",
+    "mucevher": "Mücevher kutusu",
+    "gramofon": "Gramofon",
+    "plak": "Plak",
+    "radyo": "Lambalı radyo",
+    "kaset": "Kaset",
+    "telefon": "Çevirmeli telefon",
+    "kamera": "Analog fotoğraf makinesi",
+    "konsol": "Retro oyun konsolu",
+    "durbun": "Askeri dürbün",
+    "vazo": "Porselen vazo",
+    "semaver": "Pirinç semaver",
+    "ayna": "Varaklı ayna",
+    "lamba": "Gaz lambası",
+    "samdan": "Pirinç şamdan",
+    "cezve": "Bakır cezve",
+    "caydanlik": "Emaye çaydanlık",
+    "cay": "İnce belli çay bardağı",
+    "utu": "Kömür ütüsü",
+    "zil": "Pirinç kapı zili",
+    "sepet": "Hasır sepet",
+    "saksi": "Saksıda sardunya",
+    "araba": "Teneke oyuncak araba",
+    "robot": "Kurmalı robot",
+    "tavla": "Sedef kakmalı tavla",
+    "kitap": "Eski ciltli kitap",
+    "daktilo": "Daktilo",
+    "pipo": "Pipo",
+    "kilim": "El dokuması kilim",
+    "pikap": "Bavul pikap",
+    "pusula": "Pirinç pusula",
+    "tablo": "Yağlı boya tablo",
+    "madalya": "Eski madalya",
+    "heykel": "Bronz büst"
+  },
+  "customers": {
+    "aunt": {
+      "name": "Teyze",
+      "line": "Son fiyat ne yavrum?",
+      "names": [
+        "Fatma Teyze",
+        "Nermin Teyze",
+        "Hayriye Teyze",
+        "Saadet Abla"
+      ]
+    },
+    "student": {
+      "name": "Öğrenci",
+      "line": "Abi 50 olmaz mı, öğrenciyim.",
+      "names": [
+        "Ege",
+        "Zeynep",
+        "Berk",
+        "Defne"
+      ]
+    },
+    "dealer": {
+      "name": "Esnaf",
+      "line": "Bunu kimse almaz, sana iyilik yapıyorum.",
+      "names": [
+        "Antikacı Selim",
+        "Hurdacı Kemal",
+        "Komisyoncu Necdet"
+      ]
+    },
+    "tourist": {
+      "name": "Turist",
+      "line": "How much? Çok güzel!",
+      "names": [
+        "Hans",
+        "Emily",
+        "Lucas",
+        "Sofia"
+      ]
+    },
+    "collector": {
+      "name": "Koleksiyoncu",
+      "line": "Bu damga... ilk seri bu.",
+      "names": [
+        "Koleksiyoncu Cemil Bey",
+        "Müzayedeci Leyla Hanım",
+        "Profesör Orhan"
+      ]
+    },
+    "influencer": {
+      "name": "Fenomen",
+      "line": "Video çekelim, indirim yapar mısın?",
+      "names": [
+        "@gezgin.deniz",
+        "@vintage.ece",
+        "@pazar.turu"
+      ]
+    },
+    "decorator": {
+      "name": "İç mimar",
+      "line": "Salona tam olur bu.",
+      "names": [
+        "İç Mimar Selin",
+        "Tasarımcı Kerem",
+        "Dekoratör Aslı",
+        "Mimar Bora"
+      ]
+    },
+    "curator": {
+      "name": "Müze küratörü",
+      "line": "Bunu sergiye alabiliriz.",
+      "names": [
+        "Küratör Dr. Nesrin",
+        "Müze Müdürü Hakan Bey",
+        "Uzman Dr. Ayten"
+      ]
+    }
+  },
+  "talk": {
+    "any": {
+      "bye": [
+        "Peki, kolay gelsin.",
+        "Tamam, başka zaman.",
+        "Düşüneyim, sonra gelirim.",
+        "Başka tezgahlara da bir bakayım.",
+        "Kısmet değilmiş.",
+        "Hadi hayırlı işler."
+      ],
+      "honest": [
+        "Dürüstlüğün için sağ ol, takdir ettim. O zaman {{price}} vereyim, süs olarak durur.",
+        "Ne dürüst esnafsın! {{price}} veririm, gönül rahatlığıyla.",
+        "Söylemen iyi oldu. O zaman {{price}}.",
+        "Böyle esnaf kalmadı. Süs olsun diye {{price}}."
+      ]
+    },
+    "aunt": {
+      "open": [
+        "Evladım bu ne kadar? Ben {{price}} veririm, fazla bile.",
+        "Bizim zamanımızda bunlar beş kuruştu. {{price}} olur mu?",
+        "Torunuma alcam, {{price}} yap da hayır dua al.",
+        "Kuzum bu kaç para? Ben {{price}} derim, gerisini sen düşün.",
+        "Bizim komşunun evinde de vardı bundan. {{price}} versem?",
+        "Çeyizlik bu, {{price}} olur mu evladım?"
+      ],
+      "up": [
+        "Peki peki, {{price}} olsun, daha fazla yok vallahi.",
+        "Ay sen de çok inatçıymışsın. {{price}}?",
+        "Emekli maaşıyla geçiniyoruz yavrum, {{price}}.",
+        "Bak ben de pazarcı kızıyım, {{price}}, tamam mı?",
+        "Hadi {{price}}, ama yanına bir poşet de ver.",
+        "Torunun hakkı için {{price}} diyorum, kapat."
+      ],
+      "mad": [
+        "Tövbe tövbe! Bu fiyata altın alırım!",
+        "Haram olsun! Yandaki tezgaha gidiyorum.",
+        "Ayıp ayıp! Ben senin ananın yaşındayım!",
+        "Bu fiyata bunu müzeye koysunlar.",
+        "Vay vay vay, pazar da eskisi gibi değil.",
+        "Fiyatı duyunca tansiyonum çıktı, gidiyorum."
+      ],
+      "ok": [
+        "Hayırlı işler evladım, bereketli olsun.",
+        "Allah kazancını artırsın yavrum.",
+        "Al bakalım, bereketi bol olsun.",
+        "Gelinime göstericem, bayılacak.",
+        "Sen iyi çocuksun, yine gelirim.",
+        "Elinize sağlık evladım."
+      ]
+    },
+    "student": {
+      "open": [
+        "Abi bu çok aesthetic ya, {{price}} olur mu?",
+        "Bursum yatmadı daha, {{price}} versem?",
+        "Odama koycam, {{price}} var bende.",
+        "Abi bütçem {{price}}, sonra çay ısmarlarım.",
+        "Bu vintage mı abi? {{price}} desem?",
+        "Ev arkadaşlarla bölüşcez, {{price}} toplarız."
+      ],
+      "up": [
+        "Tamam son {{price}}, cüzdanım ağlıyor.",
+        "Yemek paramdan kısıp {{price}} yapayım?",
+        "Tamam abi {{price}}, kantin borcumu ertelerim.",
+        "{{price}}, son. Annem sorarsa hediye dedim.",
+        "Kartta {{price}} kaldı abi, vallahi.",
+        "Abi {{price}}, söz sonraki ay yine gelirim."
+      ],
+      "mad": [
+        "Abi o parayla 3 ay makarna yerim, sağ ol.",
+        "Pas geçiyorum ya.",
+        "Abi o fiyata kira öderim.",
+        "Bu fiyat bana dizi spoileri gibi geldi, kırıldım.",
+        "Tamam abi, internetten bakarım.",
+        "Abi öğrenciye bu yapılır mı?"
+      ],
+      "ok": [
+        "Efsane ya, teşekkürler!",
+        "Hikayeye atcam bunu!",
+        "Abi sen bir tanesin.",
+        "Bunu odama koyunca herkes soracak.",
+        "Abi kombinime çok yakışacak.",
+        "Teşekkürler abi, seni etiketlerim."
+      ]
+    },
+    "dealer": {
+      "open": [
+        "Bunu kim alır kardeşim? {{price}} veririm, o da hatırın için.",
+        "Bende bundan 10 tane var. {{price}}, nakit.",
+        "Mal ortada, {{price}} veririm, düşün.",
+        "Bunun alıcısı yok kardeşim, {{price}} veririm, sana kıyak.",
+        "Kırık dökük bu, {{price}} ancak.",
+        "Dükkanda yer yok ama {{price}} alırım."
+      ],
+      "up": [
+        "Peki kardeşim, {{price}}. Ben de ekmek parası kazanıcam.",
+        "{{price}}. Bu son, vallahi billahi.",
+        "Peki, {{price}}. Çay da benden.",
+        "Ben bunu {{price}} alırsam zarar ederim, ama hadi.",
+        "{{price}} diyorum, gözümü kırpmadan.",
+        "Sen benim kardeşimsin, {{price}}."
+      ],
+      "mad": [
+        "Sen bu işi bilmiyorsun kardeşim.",
+        "Bu fiyata sen sat, ben bakayım.",
+        "Sen çırak mısın usta mı, belli değil.",
+        "Bu kafayla dükkan açamazsın kardeşim.",
+        "Hayırlı işler, ben yandakine bakıyorum.",
+        "Kardeşim, bu fiyatı rüyanda görürsün."
+      ],
+      "ok": [
+        "Hayırlısı, el sıkıştık.",
+        "Bereket versin, yine gelirim.",
+        "Eyvallah, işimizi bitirdik.",
+        "Sözümüz söz, hayırlı olsun.",
+        "Bunu dükkana koyarım, bakalım.",
+        "Yine mal gelirse bana haber ver."
+      ]
+    },
+    "tourist": {
+      "open": [
+        "Hello! Very nice! {{price}} lira, okay?",
+        "Ooh, authentic! I give {{price}}?",
+        "Is this antique? {{price}}, yes?",
+        "My wife will love! {{price}} lira?",
+        "Çok güzel! {{price}}, please?",
+        "For my house in Berlin! {{price}}?"
+      ],
+      "up": [
+        "Hmm... {{price}}, final, okay?",
+        "Okay okay, {{price}}!",
+        "Hmm... {{price}}, my last offer, promise!",
+        "Pazarlık, yes? I learn! {{price}}!",
+        "{{price}}, and I take photo with you.",
+        "Okay, {{price}}, because you are nice."
+      ],
+      "mad": [
+        "Too expensive, sorry!",
+        "No no, thank you!",
+        "In my guidebook it says cheaper!",
+        "Hmm, no. Bye bye!",
+        "Expensive! Çok pahalı!",
+        "I go to the Grand Bazaar then."
+      ],
+      "ok": [
+        "Teşekkürler! Çok güzel!",
+        "Wonderful, thank you!",
+        "Perfect souvenir!",
+        "Thank you, my friend!",
+        "I tell everyone at home!",
+        "Çok teşekkür ederim!"
+      ]
+    },
+    "collector": {
+      "open": [
+        "Hmm, ilginç bir parça. {{price}} teklif ediyorum.",
+        "Uzun zamandır böyle bir şey arıyordum. {{price}}?",
+        "Kondisyonuna bakalım... {{price}} uygundur.",
+        "Bu dönem işçiliği nadir görülür. {{price}} teklif ediyorum.",
+        "Arşivimde eksikti bu. {{price}}?",
+        "Damgası okunmuyor ama neyse, {{price}}."
+      ],
+      "up": [
+        "Peki, {{price}}. Ama bu son teklifim.",
+        "Değerini biliyorsunuz anlaşılan. {{price}}.",
+        "Pekala, {{price}}. Pazarlığı sevdiğiniz belli.",
+        "{{price}}, ama koleksiyon bütçem sınırlı.",
+        "Biraz daha esneyelim: {{price}}.",
+        "Bu parçayı kaçırmak istemem. {{price}}."
+      ],
+      "mad": [
+        "Piyasayı bilmiyorsunuz. İyi günler.",
+        "Bu fiyat ciddi olamaz.",
+        "Bu fiyata ancak bir müze alır.",
+        "Ciddi koleksiyoncularla böyle konuşulmaz.",
+        "Hayal kırıklığı. Hoşça kalın.",
+        "Ben bu fiyata üç tane bulurum."
+      ],
+      "ok": [
+        "Mükemmel, koleksiyonuma yakışacak.",
+        "İyi bir alışveriş oldu.",
+        "Belgesini de hazırlarım, harika.",
+        "Uzun zamandır bu kadar sevinmemiştim.",
+        "Sizinle çalışmak keyifli.",
+        "Belki bir gün bunu müzeye bağışlarım."
+      ],
+      "replica": [
+        "Bu replika, belli. Ona göre {{price}} veririm.",
+        "Patina sahte, kaynak izi yeni. {{price}}, o kadar.",
+        "Güzel kopya, ama kopya. {{price}}.",
+        "Beni kandıramazsınız. Bu replika, {{price}} veririm."
+      ],
+      "gem": [
+        "Aman Allahım... bu gerçek mi? {{price}} veririm, hemen!",
+        "Bu... bu gerçek! {{price}} veriyorum, ellerim titriyor.",
+        "Yıllardır bunu arıyordum! {{price}}, hemen.",
+        "Müzelik bir parça! {{price}}, pazarlıksız."
+      ]
+    },
+    "influencer": {
+      "open": [
+        "Selam! Kamera açık bu arada. {{price}} olur mu?",
+        "Takipçilerim bunu çok sevecek! {{price}}?",
+        "Hey hey! Canlı yayındayız. {{price}} desem?",
+        "Bu çok #vintage! {{price}} olur mu?",
+        "Takipçiler \"al\" diyor, {{price}}?",
+        "Kombine çok gider bu. {{price}}?"
+      ],
+      "up": [
+        "Hmm tamam, {{price}}, ama videoda güzel konuş.",
+        "{{price}} son, yoksa “kazıkçı esnaf” diye çekerim.",
+        "Tamam {{price}}, ama story'de seni övücem.",
+        "{{price}}, yorumlar çok tatlı, ayıp olmasın.",
+        "Hadi {{price}}, reklam sayarız.",
+        "{{price}}, ama gülümse, kayıttayız."
+      ],
+      "mad": [
+        "Bunu kesin videoya koyuyorum!",
+        "Pahalı ya, takipçilerime söyleyeceğim.",
+        "Takipten çıkıyorum! Herkese anlatıcam!",
+        "Bu tezgah tam bir #kazık.",
+        "Story'ye kırmızı bayrak koyuyorum.",
+        "Takipçilerim duysun bu fiyatı!"
+      ],
+      "ok": [
+        "Süpersin! Seni videoda etiketliyorum.",
+        "Bu tezgah efsane, herkese önereceğim!",
+        "Videoya bayılacaklar!",
+        "Seni öne çıkanlara koyuyorum!",
+        "Linki profilimde!",
+        "Bu tezgah artık viral!"
+      ]
+    },
+    "decorator": {
+      "open": [
+        "Müşterimin salonuna tam olur. {{price}} veririm.",
+        "Bu renk paleti çok doğru. {{price}}?",
+        "Butik otel için bakıyorum. {{price}} olur mu?",
+        "Biraz restore edilir, {{price}} diyorum.",
+        "Bu parça mekanı tamamlar. {{price}}?",
+        "Proje bütçem belli, {{price}}."
+      ],
+      "up": [
+        "Peki, {{price}}. Müşterim bunu çok sevecek.",
+        "{{price}}, ama fatura isterim.",
+        "Tamam, {{price}}. Bu konsepti kurtarır.",
+        "{{price}} diyelim, aklımda iki parça daha var.",
+        "Hmm, {{price}}, son bütçem bu.",
+        "{{price}}, çünkü gerçekten güzel."
+      ],
+      "mad": [
+        "Bu fiyata sıfırını ürettiririm.",
+        "Bütçeyi aştık, üzgünüm.",
+        "Müşterime bunu açıklayamam.",
+        "Fiyat bütün estetiği bozdu.",
+        "Başka bitpazarına bakarım.",
+        "Hayır, teşekkürler."
+      ],
+      "ok": [
+        "Harika, nakliyeyi ayarlarım.",
+        "Projeye çok yakışacak.",
+        "Kartımı bırakayım, yine alırım.",
+        "Mükemmel bir dokunuş oldu.",
+        "Müşterim bayılacak.",
+        "Sizinle çalışmak güzel."
+      ]
+    },
+    "curator": {
+      "open": [
+        "Müze koleksiyonu için bakıyoruz. {{price}} teklif edebilirim.",
+        "Envanter kaydı yok ama ilginç. {{price}}?",
+        "Dönem özelliklerine uygun. {{price}}.",
+        "Sergimize yakışır. {{price}} uygun mu?",
+        "İnceletmem gerek ama şimdilik {{price}}.",
+        "Bağışçılarımız bunu sever. {{price}}?"
+      ],
+      "up": [
+        "Kuruldan {{price}} onayı alabilirim.",
+        "{{price}}, kamu bütçesi ancak bu kadar esner.",
+        "Peki, {{price}}. Kayıtlara geçecek.",
+        "{{price}}, katalogda adınız geçer.",
+        "Son olarak {{price}}.",
+        "{{price}}, tarihe katkı sayın."
+      ],
+      "mad": [
+        "Burası müzayede değil, müze.",
+        "Bütçemizi aşan teklifler değerlendirilmez.",
+        "Yazık, iyi bir eserdi.",
+        "Bu fiyatı kurula götüremem.",
+        "İyi günler, başka koleksiyonlara bakarız.",
+        "Bu talep hiç etik değil."
+      ],
+      "ok": [
+        "Eser sergide sizin adınızla anılacak.",
+        "Envantere giriyor, teşekkürler.",
+        "Harika bir katkı oldu.",
+        "Restorasyon ekibimiz bayılacak.",
+        "Bu parça yüz yıl daha yaşayacak.",
+        "Sizinle yeniden çalışmak isteriz."
+      ],
+      "replica": [
+        "Bu bir reprodüksiyon. Müzelik değil ama {{price}} verebilirim.",
+        "Malzeme analizine gerek yok, replika. {{price}}.",
+        "Dekoratif değeri var: {{price}}."
+      ],
+      "gem": [
+        "İnanılmaz... kayıp sanılan parçalardan! {{price}}, hemen.",
+        "Bu eser müzede olmalı. {{price}} teklif ediyorum.",
+        "Hayatımın keşfi olabilir! {{price}}!"
+      ]
+    }
+  },
+  "settings": {
+    "language": "Dil",
+    "system": "Cihaz dili",
+    "version": "Sürüm {{version}}",
+    "save": "Kayıt",
+    "reset": "Kaydı sıfırla",
+    "resetConfirm": "Emin misin? Silmek için tekrar dokun.",
+    "resetDone": "Yeni oyun başladı.",
+    "sound": "Ses efektleri",
+    "music": "Müzik",
+    "haptics": "Titreşim",
+    "intro": "Rehberi tekrar göster",
+    "on": "Açık",
+    "off": "Kapalı",
+    "audio": "Ses ve titreşim",
+    "title": "Başlangıç ekranına dön"
+  },
+  "today": {
+    "title": "Bugün",
+    "rain": "Yağmur yağıyor: pazara az müşteri gelecek.",
+    "holiday": "Bayram! Pazar kalabalık, millet cömert.",
+    "trend": "{{category}} moda: bu eşyalar daha pahalıya gidiyor ({{days}} gün daha).",
+    "regular": "Tanıdık biri uğrayacak gibi, ilk müşterin o olacak.",
+    "auction": "Bugün depo müzayedesi var!",
+    "ready": "{{venue}} için her şey hazır! İlerleme sekmesinden taşınabilirsin."
+  },
+  "regulars": {
+    "title": "Tanıdıklar",
+    "hint": "Adil fiyata sattıkça dostluk artar. En iyi dost olunca bir sürprizleri var.",
+    "unknown": "Henüz tanışmadın.",
+    "cemil": {
+      "name": "Koleksiyoncu Cemil Bey",
+      "when": "Her 7 günde bir uğrar, saat ve takı sever.",
+      "story": [
+        "Merhaba genç adam. Saat koleksiyonum var, {{price}} veririm buna.",
+        "Yine geldim. Geçen aldığım saat şimdi vitrinimde. Buna {{price}} diyorum.",
+        "Rahmetli babam da saatçiydi, bilir misin? Bu parçaya {{price}}.",
+        "Senin tezgaha güveniyorum artık. {{price}}, pazarlıksız.",
+        "Sana bir sır vereyim mi? Bir gün söyleyeceğim. Şimdilik {{price}}.",
+        "Dostum! Bu sefer de {{price}} veririm, gönül rahatlığıyla."
+      ]
+    },
+    "nermin": {
+      "name": "Nermin Teyze",
+      "when": "3 günde bir gelir, ev eşyası arar.",
+      "story": [
+        "Yavrum bu ne kadar? Gelinime alcam, {{price}} olur mu?",
+        "Yine ben! Gelin beğendi geçen aldığımı. Buna {{price}} vereyim.",
+        "Oğlum askerden döndü, eve bir şey alayım dedim. {{price}}?",
+        "Sana börek getirdim, sıcak sıcak ye. Buna da {{price}} vereyim.",
+        "Komşulara hep senden bahsediyorum. {{price}}, tamam mı kuzum?",
+        "Evladım gibisin artık. {{price}} vereyim, hayrını gör."
+      ]
+    },
+    "ege": {
+      "name": "Öğrenci Ege",
+      "when": "Arada bir uğrar, müzik ve oyuncak sever.",
+      "story": [
+        "Abi selam, bu çok iyi ya. {{price}} var bende.",
+        "Abi yine ben! Geçen aldığımı ev arkadaşlarım bayıldı. {{price}}?",
+        "Abi finaller var ama dayanamadım. {{price}} olur mu?",
+        "Abi hikayede seni etiketledim, gördün mü? {{price}} veririm.",
+        "Abi bizim bölümde herkes senden alışveriş yapmak istiyor. {{price}}?",
+        "Kankam! {{price}} al, üstü kalsın. Sonra arkadaşları getiricem."
+      ]
+    }
+  },
+  "auction": {
+    "tab": "Müzayede",
+    "title": "Depo müzayedesi",
+    "sub": "Kapalı depoyu içini görmeden alırsın. Sadece kapı aralığından bir şey görünüyor.",
+    "theme": {
+      "antique": "Eski bir antikacının deposu",
+      "household": "Ev eşyası deposu",
+      "mixed": "Karışık depo"
+    },
+    "size": {
+      "small": "Küçük depo ({{count}} parça)",
+      "medium": "Orta depo ({{count}} parça)",
+      "large": "Büyük depo ({{count}} parça)"
+    },
+    "peek": "Kapıdan görünen: {{item}}",
+    "bid": "Şu anki teklif",
+    "leaderYou": "Önde sen varsın",
+    "leaderRival": "Önde {{rival}}",
+    "raise": "Artır · {{price}}",
+    "pass": "Çekil",
+    "won": "Depo senin! {{price}} ödedin, {{count}} parça stoka eklendi. İnceleyip satmaya başla.",
+    "lost": "Depoyu {{rival}} aldı ({{price}}).",
+    "contents": "Depodan çıkanlar:",
+    "rivals": [
+      "Hurdacı Kemal",
+      "Antikacı Selim",
+      "Komisyoncu Necdet",
+      "Müzayedeci Leyla"
+    ]
+  },
+  "venues": {
+    "stall": {
+      "name": "Bitpazarı tezgahı",
+      "desc": "Her şey burada başladı. Açık hava: yağmur müşteriyi kaçırır."
+    },
+    "shop": {
+      "name": "Kapalı çarşıda dükkan",
+      "desc": "Kapalı mekan, yağmur dert değil. Daha çok müşteri, daha değerli mallar."
+    },
+    "antique": {
+      "name": "Antika mağazası",
+      "desc": "Koleksiyoncular kapında. Mallar ve fiyatlar bir üst seviyede."
+    },
+    "house": {
+      "name": "Müzayede evi",
+      "desc": "Şehrin en büyük müzayede evi. Burası son durak."
+    }
+  },
+  "progress": {
+    "venues": "Mekan",
+    "goals": "Hedefler",
+    "current": "Şu an buradasın",
+    "locked": "Kilitli",
+    "needMoney": "Para: {{cost}}",
+    "needRep": "İtibar: {{rep}}",
+    "needGems": "Koleksiyoncuya hazine: {{gems}}",
+    "move": "Taşın · {{cost}}",
+    "moveOnlyMorning": "Taşınmak için sabahı bekle.",
+    "rent": "Kira: {{rent}}/gün",
+    "goalsHint": "{{count}}/{{total}} hedef tamam.",
+    "rewardMoney": "+{{money}}",
+    "rewardRep": "+{{rep}} itibar",
+    "finished": "Müzayede evinin sahibisin! Oyunu bitirdin. İstersen devam edebilirsin.",
+    "stats": "Esnaflık karnesi",
+    "statDays": "Geçen gün",
+    "statSold": "Satılan eşya",
+    "statGems": "Bulunan hazine",
+    "statBest": "En kârlı gün",
+    "statAuctions": "Kazanılan müzayede",
+    "needReserve": "Taşınınca kasada kalacak: {{reserve}} (toplam {{total}})"
+  },
+  "goals": {
+    "firstSale": "İlk satışını yap",
+    "firstGem": "Lupayla bir hazine bul",
+    "replicas3": "3 replika yakala",
+    "auctionWin": "Bir depo müzayedesi kazan",
+    "sales25": "25 eşya sat",
+    "bigDay": "Bir günde 1.000₺ kâr et",
+    "collectorGem": "Koleksiyoncuya bir hazine sat",
+    "bestFriend": "Bir tanıdıkla en iyi dost ol",
+    "album20": "Albümde 20 eşya keşfet",
+    "rep80": "İtibarını 80'e çıkar",
+    "firstRepair": "Atölyede bir malı tamir et",
+    "deals5": "Satıcılardan 5 indirim kopar",
+    "fairDay": "Bir günde 3 adil satış yap",
+    "repairs10": "10 mal tamir et",
+    "movedShop": "Kendi dükkanına taşın"
+  },
+  "intro": {
+    "welcome": {
+      "title": "Hoş geldin!",
+      "body": "Bitpazarında 1.500₺ ve küçük bir tezgahla başlıyorsun. Hedefin: çöpün içinden hazine çıkarıp kendi dükkanını açmak."
+    },
+    "buy": {
+      "title": "Sabah: mal topla",
+      "body": "Satıcılar malın gerçek değerini bilmez. Lupayla incele (ücretli): kırık mı, replika mı, yoksa hazine mi? İncelemediğin hazineyi koleksiyoncu fark eder ama sana söylemez."
+    },
+    "haggle": {
+      "title": "Gün içi: pazarlık",
+      "body": "Müşteri teklif verir. Kabul et ya da kendi fiyatını söyle. Ödeyebileceğinden fazlasını istersen kızıp gidebilir. Kazık satış itibarı düşürür, adil satış ertesi gün müşteri getirir."
+    },
+    "grow": {
+      "title": "Akşam ve ötesi",
+      "body": "Kirayı öde, hesabını gör. Biriktir, kapalı çarşıda dükkan aç. Tanıdıklar, depo müzayedeleri ve sürprizler seni bekliyor."
+    },
+    "next": "İleri",
+    "back": "Geri",
+    "skip": "Atla",
+    "start": "Başla!"
+  },
+  "reveal": {
+    "title": "HAZİNE!",
+    "value": "Gerçek değeri",
+    "paid": "Fiyatı: {{price}}",
+    "times": "Tam {{count}} katı!",
+    "tip": "İncelemeseydin koleksiyoncu fark eder ama sana söylemezdi. Artık değerini biliyorsun.",
+    "ok": "Harika!"
+  },
+  "title": {
+    "kicker": "ESKİCİ",
+    "tagline": "Çöpün içinden hazine çıkar, pazarlık et, kendi dükkanını aç.",
+    "saved": "Kayıtlı oyun",
+    "summary": "Gün {{day}} · {{money}} · {{venue}}",
+    "continue": "Devam et",
+    "start": "Oyuna başla",
+    "new": "Yeni oyun",
+    "newConfirm": "Emin misin? Kayıt silinir, tekrar dokun",
+    "howTo": "Nasıl oynanır?"
+  }
+}

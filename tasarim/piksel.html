@@ -1,0 +1,570 @@
+<title>Hurdadan Hazine Piksel Stil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: üstte büyük tezgah sahnesi, altında eşya sprite kartları, en altta sınırlı renk paleti. */
+:root{
+  --bg:#efeadf; --surface:#fbf8f1; --fg:#2b1d16; --muted:#6a5a4c; --line:#dcd2c0; --accent:#a8322c; --gold:#c99a2e;
+  --display:"Pixelify Sans", "Courier New", monospace;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1a1512; --surface:#241d18; --fg:#f1e8da; --muted:#b4a491; --line:#3a2f27; --accent:#e0675d; --gold:#f0c94a; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1512; --surface:#241d18; --fg:#f1e8da; --muted:#b4a491; --line:#3a2f27; --accent:#e0675d; --gold:#f0c94a; color-scheme:dark}
+body{background:var(--bg); color:var(--fg); font-family:var(--body); line-height:1.55}
+.wrap{max-width:1080px; margin:0 auto; padding-block:36px 64px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+  display:grid; gap:40px}
+header{display:grid; gap:8px; max-width:64ch}
+.eyebrow{font-family:var(--display); font-size:14px; letter-spacing:.08em; color:var(--accent)}
+h1{font-family:var(--display); font-weight:700; font-size:clamp(30px,5.5vw,48px); line-height:1.05; margin:0; text-wrap:balance}
+h2{font-family:var(--display); font-weight:700; font-size:26px; margin:0 0 4px}
+p{margin:0}
+.muted{color:var(--muted)}
+canvas{image-rendering:pixelated; image-rendering:crisp-edges; display:block}
+.scene{width:100%; max-width:100%; height:auto; aspect-ratio:200/130; border-radius:6px; border:3px solid var(--fg)}
+.cap{font-size:13px; color:var(--muted); margin-top:10px}
+.items{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr)); gap:16px; margin-top:16px}
+.item{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px; display:grid; gap:10px; align-content:start}
+.sprite{height:120px; display:flex; align-items:flex-end; justify-content:center;
+  background:repeating-linear-gradient(0deg, transparent 0 11px, var(--line) 11px 12px), repeating-linear-gradient(90deg, transparent 0 11px, var(--line) 11px 12px);
+  border-radius:6px; padding-bottom:10px}
+.item h3{font-family:var(--display); font-weight:500; font-size:19px; margin:0}
+.price{display:flex; justify-content:space-between; gap:8px; font-size:13px; font-variant-numeric:tabular-nums}
+.price span:last-child{font-weight:600}
+.badge{justify-self:start; font-family:var(--display); font-size:13px; padding:1px 8px; border-radius:4px; border:1px solid currentColor}
+.b-gold{color:var(--gold)} .b-red{color:var(--accent)} .b-mut{color:var(--muted)}
+.pal{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+.pal i{width:28px; height:28px; border-radius:4px; border:1px solid var(--line); display:block}
+.cat{font-family:var(--display); font-weight:500; font-size:20px; margin:28px 0 0; color:var(--accent)}
+.custs{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr)); gap:16px; margin-top:16px}
+.cust{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px; display:flex; gap:16px; align-items:flex-start}
+.cust .full{width:84px; height:144px; flex:none; background:var(--bg); border-radius:6px}
+.cinfo{display:grid; gap:6px; min-width:0}
+.cinfo h3{font-family:var(--display); font-weight:700; font-size:22px; margin:0}
+.quote{font-size:14px}
+.stat{font-size:12px}
+.faces{display:flex; gap:8px; flex-wrap:wrap; margin-top:4px}
+.faces figure{margin:0; display:grid; gap:2px; justify-items:center}
+.faces canvas{width:60px; height:60px; border-radius:4px; border:2px solid var(--fg)}
+.faces figcaption{font-size:11px; color:var(--muted)}
+.next{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:20px; display:grid; gap:8px}
+.next ul{margin:0; padding-left:20px; color:var(--muted)}
+@media (prefers-reduced-motion: reduce){.scene{animation:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">HURDADAN HAZİNE · GÖRSEL YÖN C</div>
+    <h1>Piksel tezgah: eşyalar ve müşteriler</h1>
+    <p class="muted">Çözünürlük ikiye katlandı. Her eşya kendi sprite'ı olarak, koyu kontur ve 3 tonlu gölgeyle çizildi. Tezgahtaki saate dikkat et, arada bir parlıyor. Hazine o.</p>
+  </header>
+
+  <section>
+    <canvas id="scene" class="scene" width="200" height="130" role="img" aria-label="Piksel sanat bitpazarı tezgahı, eşyalar ve pazarlık eden teyze"></canvas>
+    <p class="cap">Sahnede: tente ve ampul dizisi, kafeste kanarya, kilim örtülü tezgah, 7 eşya, kitap yığını, plak kasası, uyuyan kedi, güvercin ve file çantasında pırasayla gelen teyze.</p>
+  </section>
+
+  <section>
+    <h2>Eşyalar</h2>
+    <p class="muted"><span id="count">33</span> eşya, dört kategoride. Fiyatlar örnek. Oyunda her eşyanın durumu ve gerçek değeri lupayla ortaya çıkacak.</p>
+    <div id="items"></div>
+  </section>
+
+  <section>
+    <h2>Müşteriler</h2>
+    <p class="muted">Altı müşteri tipi boydan ve pazarlık ekranındaki yakın planlarıyla. Her birinin üç ifadesi var: fiyatı duyunca kızgın, anlaşınca mutlu, hazineyi görünce şaşkın.</p>
+    <div class="custs" id="custs"></div>
+  </section>
+
+  <section>
+    <h2>Palet</h2>
+    <p class="muted">Bütün çizimler bu sınırlı renklerle yapılıyor. Yeni eşya eklendikçe tarz dağılmasın diye.</p>
+    <div class="pal" id="pal"></div>
+  </section>
+
+  <section class="next">
+    <h2>Beğenirsen sonraki adım</h2>
+    <ul>
+      <li>Kilometre Taşı 0: Expo projesi kurulur, bu sprite'lar oyunun içine taşınır.</li>
+      <li>Her eşyanın kırık, yıpranmış, iyi ve kusursuz halleri (çizik, çatlak, pas katmanlarıyla).</li>
+      <li>Sadık müşteriler (Cemil Bey gibi) ve zabıta için özel karakterler.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function(){
+var P = {
+  k:'#2b1d16', w:'#4a2c1a', W:'#6b4226', b:'#8f5a33', B:'#b47a45',
+  g:'#8a6416', G:'#c99a2e', y:'#f0c94a', Y:'#fff1a8',
+  c:'#f4efe6', C:'#d9cfbd', u:'#24407a', U:'#3b6fd1', l:'#7fa6ee',
+  d:'#3a3f45', D:'#5d646c', e:'#9aa3ab', E:'#d3d8dc', x:'#141414',
+  r:'#a8322c', R:'#d64541', n:'#2f6b2f', N:'#4f9a3f', o:'#ffffff',
+  p:'#5e3a7e', P:'#7b4fa0', s:'#c98a64', S:'#f0c39a', m:'#b83a4e', M:'#e35d6a',
+  t:'#1f5c55', T:'#2e7d73', h:'#3fa08f'
+};
+
+var SPR = {
+  saat:[
+"....kkkkkkkk....","..kkBBBBBBBBkk..",".kBBbbbbbbbbBBk.",".kBbkkkkkkkkbBk.",
+"kBbkkcccccckkbBk","kBbkcccccccckbBk","kBbkcccxcccckbBk","kBbkcccxcccckbBk",
+"kBbkcccxxxcckbBk","kBbkcccccccckbBk","kBbkkcccccckkbBk","kBbbkkkkkkkkbbBk",
+"kBbbbbGyGbbbbbBk","kBBBBBBBBBBBBBBk","kwwwwwwwwwwwwwwk",".kkkkkkkkkkkkkk."],
+  gramofon:[
+"........kkkk....","......kkyyyyk...",".....kyYyyGGGk..","....kyYyGGggGk..",
+"....kyyGgkkgGk..",".....kGgk..kgk..","......kgk...kk..",".......kgk......",
+"........kgk.....","..kkkkkkkkkkkk..",".kBBBBBBBBBBBBk.",".kbbbbbbbbbbbbk.",
+".kbbBGGGGGGBbbk.",".kbbbbbbbbbbbbk.",".kwwwwwwwwwwwwk.","..kk........kk.."],
+  plak:[
+"kkkkkkkkkkkk....","kRRRRRRRRRRkxx..","kRccccccccRkxxx.","kRcRRRRRRcRkdxxx",
+"kRcRYYYYRcRkxdxx","kRcRYrrYRcRkxxRx","kRcRYYYYRcRkxdxx","kRcRRRRRRcRkdxxx",
+"kRccccccccRkxxx.","kRRRRRRRRRRkxx..","kRRccRRccRRk....","kRRRRRRRRRRk....","kkkkkkkkkkkk...."],
+  radyo:[
+"............k...","...........k....","..........k.....",".kkkkkkkkkkkkkk.",
+"kBBBBBBBBBBBBBBk","kBkkkkkkBkkkkkBk","kBkdedekBkcGckBk","kBkededkBkccckBk",
+"kBkdedekBkkkkkBk","kBkkkkkkByBByBBk","kbbbbbbbbbbbbbbk","kwkkkkkkkkkkkkwk"],
+  vazo:[
+"...kkkkkk...","...kUlUUk...","....kUUk....","...kUlUUk...",
+"..kUlUUUUk..",".kUlcUUcUUk.","kUlcccUcccUk","kUlcuucucuUk",
+"kUlcccUcccUk","kUlUcUUUcUuk",".kUlUUUUUuk.",".kUUUUUUUuk.","..kuUUUUuk..","...kkkkkk..."],
+  daktilo:[
+"...kkkkkkkkkk...","...kccccccccck..","..kkkkkkkkkkkkk.","kdkDDDDDDDDDDkdk",
+".kDDDDDDDDDDDDk.",".kDoxoxoxoxoxDk.",".kDxoxoxoxoxoDk.","kDDoxoxoxoxoxDDk",
+"kDDDDeeeeeeDDDDk","kddddddddddddddk",".kkkkkkkkkkkkkk."],
+  kamera:[
+"...kkkk...kkkk..","..kdddDk.kDDDDk.","kkkkkkkkkkkkkkkk","kEEEEEkkkkkEEEEk",
+"kxxxxkkdddkkxxxk","kxxxkdlUUdkxxxxk","kxxxkdUuUdkxxxxk","kxxxkdUUudkxxxxk",
+"kxxxxkdddkxxxxxk","kEEEEEkkkEEEEEEk",".kkkkkkkkkkkkkk."],
+  lamba:[
+"....kk....","...kYYk...","..kcYyck..","..kcyYck..","..kccyck..","..kcccck..",
+"...kcck...","..kGGGGk..",".kGyyyyGk.","kGyRRRRyGk","kGRRRRRRgk",".kgRRRRgk.",
+"..kGGGGk..",".kGGGGGGk.","kggggggggk",".kkkkkkkk."],
+  konsol:[
+"..kkkkkkkkkkkk..",".kEEEEEEEEEEEEk.","kEEkkkkkkkkkEEEk","kEEEEEEEEEEEEEEk",
+"kEDDEEEERERREEEk","kEEEEEEEEEEEEEEk","kddddddddddddddk",".kkkkkkkkkkkkkk."],
+  semaver:[
+"......kk......",".....kyyk.....","....kGyyGk....","...kkkkkkkk...",
+"..kGyYyyyGGk..",".kGyYyyyyyGgk.","kkGyYyyyyyGgkk","k.GyYyyyyyGg.k",
+"kkGyyyyyyyGgkk",".kGGyyyyyGGgk.","..kgGGGGGggkkk","...kkGGGGkk.yk",
+"....kgGGgk....","...kGGGGGGk...","..kggggggggk..","...kkkkkkkk..."],
+  cay:[
+".k......k.",".kcrrrrck.",".kcrrrrck.","..kcrrck..","..kcrrck..",
+".kcrrrrck.",".kcrrrrck.","..kkkkkk..","kEEEEEEEEk",".kkkkkkkk."],
+  cezve:[
+"....kkkkkk......","...kByBBBBk.....","....kBBBBk......","...kByBBBBk.....",
+"..kByBBBBBBkkkkk","..kByBBBBBBkwwwk","..kbBBBBBBbkkkkk","...kbbbbbbk.....","....kkkkkk......"],
+  ayna:[
+"...kkkkkk...","..kGGGGGGk..",".kGlEEEEEGk.",".kGlEEEEEGk.",
+"kGlEEEEEEEGk","kGlEEEEEEEGk","kGEElEEEEEGk","kGEEElEEEEGk",
+".kGEEEElEGk.",".kGEEEEEEGk.","..kGGGGGGk..","...kkGGkk...",
+".....kk.....","....kGGk....","..kGGGGGGk..","..kkkkkkkk.."],
+  telefon:[
+"..kkkkkkkkkkkk..",".kRRRRRRRRRRRRk.","kRRkkkkkkkkkkRRk",".kk..........kk.",
+"...kkkkkkkkkk...","..kRRRRRRRRRRk..",".kRRRkcccckRRRk.","kRRRkcxccxckRRRk",
+"kRRRkccxxcckRRRk","kRRRRkcccckRRRRk","krrrrrrrrrrrrrrk",".kkkkkkkkkkkkkk."],
+  araba:[
+".....kkkkkk.....","....kUlUUUUk....","...kUlccUccUk...",".kkUUUUUUUUUUkk.",
+"kRUUUUUUUUUUUUyk","kUUUUUUUUUUUUUUk","kkkxxkkkkkkxxkkk","..kxExk..kxExk..","...kxk....kxk..."],
+  utu:[
+"....kkkkkkkk....","...kWBBBBBBWk...","....kdk..kdk....","..kkkdkkkkdkkk..",
+".kDDDDDDDDDDDDk.","kDeDDDDDDDDDDDDk","kdDDDDDDDDDDDDDk",".kddddddddddddk.","..kkkkkkkkkkkk.."],
+  tespih:[
+"...kRkRk....","..kR....Rk..",".kR......Rk.",".R........R.","kR........Rk",
+".R........R.",".kR......Rk.","..kR....Rk..","...kRkRk....",".....yy.....",
+".....GG.....","....kyyk....","....kGGk....","....kyyk....","....kGGk...."],
+  saksi:[
+"....kk.kk...","...kNnkNNk..","..kNNnkNnk..",".kNnNNkNNnk.","kNNnkNNnNNk.",
+".kNNNnNNNk..","..kknNNkk...","....knk.....",".kkkkkkkkkk.",".kBBBBBBBbk.",
+"..kBBBBBbk..","..kBBBBBbk..","...kkkkkk..."],
+  robot:[
+"....kkkk....",".....kk.....","...kkkkkk...","..kEEEEEEk..","..kEyEEyEk..",
+"..kEEEEEEk..","..kEddddEk..","...kkkkkk...",".kkEEEEEEkk.","kEkERRRREkEk",
+"kEkEEEEEEkEk","kkkEyEEyEkkk","...kkkkkk...","...kEkkEk...","..kEEkkEEk..","..kkkkkkkk.."],
+  kitap:[
+"kkkkkkkkkkkkk.","kWrrrrrrrrrrk.","kWrGGGGGGGGrk.","kWrGrrrrrrGrk.",
+"kWrGryyyyrGrk.","kWrGrrrrrrGrk.","kWrGGGGGGGGrk.","kWrrrrrrrrrrk.",
+"kWrrryyyyrrrk.","kWrrrrrrrrrrk.","kWrrrrrrrrrrk.","kWrrrrrrrrrrk.",
+"kWcccccccccck.","kkkkkkkkkkkkk."],
+  durbun:[
+"..kkkk....kkkk..",".kDEDDk..kDEDDk.",".kDDDDkkkkDDDDk.",".kddddkDDkddddk.",
+"kxxxxxxkkxxxxxxk","kxdDdxxkkxdDdxxk","kxDlDxxkkxDlDxxk","kxdDdxxkkxdDdxxk",
+"kxxxxxxkkxxxxxxk",".kkkkkk..kkkkkk."],
+  samdan:[
+".....Y......",".....y......","....kck.....","....kck.....","....kck.....",
+"...kGGGk....","....kGk.....","....kGk.....","....kGk.....","....kGk.....",
+"...kGyGk....","....kGk.....","....kGk.....","..kGGyGGk...",".kgGGGGGgk..",".kkkkkkkkk.."],
+  mucevher:[
+"..kkkkkkkkkk..",".kBBBBBBBBBBk.","kBbbbbbbbbbbBk","kkkkkkGGkkkkkk",
+"kBBBBkyykBBBBk","kBbbbkGGkbbbBk","kBbbbbbbbbbbBk","kbbbbbbbbbbbbk",
+"kGkkkkkkkkkkGk",".kk........kk."],
+  caydanlik:[
+".......kk.......","......kEEk......",".....kkkkkk.....","....kUlUUUUk....",
+"...kUlUUUUUUk...","kk.kUlUccUUUUkkk","kUkkUlcRRcUUUk.k",".kUkUlcRRcUUUk.k",
+"..kUUlUccUUUUkkk","...kUUUUUUUUk...","...kuUUUUUUuk...","....kkkkkkkk...."],
+  kaset:[
+"kkkkkkkkkkkkkkkk","kdDDDDDDDDDDDDdk","kDccccccccccccDk","kDcRRRRRRRRRRcDk",
+"kDcckkcccckkccDk","kDckEkcccckEkcDk","kDcckkcccckkccDk","kDDDDDDDDDDDDDDk",
+"kDDDkkkkkkkkDDDk","kkkkkkkkkkkkkkkk"],
+  zil:[
+".....kk.....","....kGGk....",".....kk.....","....kyyk....","...kyYGGk...",
+"...kyYGGk...","..kyYGGGgk..","..kyYGGGgk..",".kyYGGGGGgk.","kyyyyyyyyyGk",
+"kkkkkkkkkkkk",".....kGk...."],
+  pipo:[
+"..........kkkkk.",".........kbBBBbk",".........kbwwwbk","kkkkkkkkkkbBBBbk",
+"kxxxxxxxxkbBBBbk","kkkkkkkkkkbbbbbk","..........kbbbk.","...........kkk.."],
+  guguklu:[
+"......kk......",".....kwwk.....","....kwWWwk....","...kwWWWWwk...",
+"..kwWWWWWWwk..",".kwkkkkkkkkwk.","..kBBBkkBBBk..","..kBkccccckBk.",
+"..kBkccxcckBk.","..kBkccxxckBk.","..kBkccccckBk.","..kBBkkkkkBBk.",
+"..kbbbbbbbbbk.","...kkk.kkkk...",".....kGk.ky...",".....kGk.kGk..",".....kyk..k..."],
+  sepet:[
+"....kkkkkkkk....","...k........k...","..k..........k..","kkkkkkkkkkkkkkkk",
+"kBbBbBbBbBbBbBbk","kbBbBbBbBbBbBbBk","kBbBbBbBbBbBbBbk","kbBbBbBbBbBbBbBk",
+".kBbBbBbBbBbBbk.",".kbBbBbBbBbBbBk.","..kkkkkkkkkkkk.."],
+  gozluk:[
+"..kkk......kkk..",".kGlEk....kGlEk.","kGEEEGkkkkGEEEGk","kGEEEGk..kGEEEGk",
+".kGGGk....kGGGk.","..kkk......kkk.."],
+  tavla:[
+"kkkkkkkkkkkkkkkk","kwwwwwwwwwwwwwwk","kwBcBrBkkBcBrBwk","kwBcBrBkkBcBrBwk",
+"kwBBBBBkkBBBBBwk","kwBBoBBkkBBxBBwk","kwBBBBBkkBBBBBwk","kwBrBcBkkBrBcBwk",
+"kwBrBcBkkBrBcBwk","kwwwwwwwwwwwwwwk","kkkkkkkkkkkkkkkk"],
+  cepsaati:[
+".....kk.....","....kGGk....",".....kk.....","...kkkkkk...","..kyYyyyGk..",
+".kyYcccccGk.","kyYcccxcccGk","kyYcccxcccGk","kyYcccxxccGk","kyGcccccccGk",
+".kGGcccccgk.","..kgGGGggk..","...kkkkkk..."],
+  nazar:[
+"...kkkk...","..kUUUUk..",".kUcccUUk.","kUccuuccUk","kUcuxxucUk",
+"kUcuxxucUk","kUccuuccUk",".kUcccUUk.","..kUUUUk..","...kkkk..."]
+};
+
+function draw(ctx, rows, x, y){
+  for (var j=0;j<rows.length;j++){ var row=rows[j];
+    for (var i=0;i<row.length;i++){ var ch=row[i]; if(ch==='.'||!P[ch]) continue;
+      ctx.fillStyle=P[ch]; ctx.fillRect(x+i,y+j,1,1); } }
+}
+function size(rows){ var w=0; rows.forEach(function(r){ if(r.length>w) w=r.length; }); return {w:w,h:rows.length}; }
+
+// ---------- sahne ----------
+var cv=document.getElementById('scene'), g=cv.getContext('2d');
+function r(x,y,w,h,c){ g.fillStyle=c; g.fillRect(x,y,w,h); }
+function ob(x,y,w,h,c){ r(x-1,y-1,w+2,h+2,P.k); r(x,y,w,h,c); }
+
+function scene(glint){
+  // gökyüzü
+  r(0,0,200,130,'#a9daef'); r(0,0,200,14,'#93cfe8');
+  for (var x=0;x<200;x+=2){ r(x,14,1,1,'#93cfe8'); }
+  r(150,6,18,3,'#ffffff'); r(153,4,10,2,'#ffffff'); r(30,9,14,2,'#ffffff'); r(33,7,7,2,'#ffffff');
+  // arka binalar
+  ob(1,22,56,60,'#d9b99a'); ob(59,14,58,68,'#b7c4c9'); ob(119,26,80,56,'#e2c8a0');
+  r(1,22,56,2,'#b8977a'); r(59,14,58,2,'#93a3a9'); r(119,26,80,2,'#c6a87e');
+  function win(x,y,c){ ob(x,y,6,8,c); r(x,y+3,6,1,P.k); r(x+2,y,1,8,P.k); r(x-1,y+8,8,1,'#8f7b66'); }
+  [8,22,38].forEach(function(x){ win(x,30,'#5d7d8c'); });
+  [66,80,94,106].forEach(function(x){ win(x,22,'#4e6670'); });
+  [128,144,160,178].forEach(function(x){ win(x,34,'#5d7d8c'); });
+  r(66,36,48,1,'#93a3a9'); ob(178,50,10,30,'#6b4226'); r(186,64,1,2,P.y);
+  // kaldırım
+  r(0,100,200,30,'#c9a46b');
+  for (var yy=101, row=0; yy<130; yy+=5, row++){
+    for (var xx=(row%2?-4:0); xx<200; xx+=8){ r(xx,yy,6,3,'#d6b47c'); r(xx,yy+3,6,1,'#a8834e'); }
+  }
+  // direkler
+  ob(18,28,3,74,P.W); ob(153,28,3,74,P.W);
+  // tente
+  r(13,27,148,1,P.k);
+  for (var i=0;i<18;i++){ var sx=14+i*8, red=i%2===0, c=red?P.R:P.c;
+    r(sx,28,8,12,c); r(sx,28,8,1,red?'#e8675a':'#ffffff'); r(sx,38,8,2,red?P.r:P.C);
+    r(sx+1,40,6,1,c); r(sx+2,41,4,1,c); r(sx+1,41,1,1,P.k); r(sx+6,41,1,1,P.k); r(sx+2,42,4,1,P.k); }
+  // ampul dizisi
+  for (var lx=16; lx<158; lx++){ var t=((lx-16)%20)/20; var ly=44+Math.round(Math.sin(t*Math.PI)*2); r(lx,ly,1,1,'#4a3a2e');
+    if ((lx-16)%10===5){ r(lx,ly+1,1,2,P.y); r(lx,ly+3,1,1,P.Y); } }
+  // kuş kafesi
+  r(133,42,1,3,P.k); r(131,45,5,1,P.G); r(129,46,9,1,P.G);
+  for (var cx=129; cx<=137; cx+=2) r(cx,47,1,10,P.G);
+  ob(132,51,3,3,P.y); r(134,51,1,1,P.k); r(135,52,1,1,'#f08a24'); r(130,53,7,1,P.g);
+  ob(128,57,11,1,P.g);
+  // tezgah üstü
+  r(13,75,146,1,P.k); r(14,76,144,4,P.b); r(14,76,144,1,P.B); r(14,79,144,1,P.W);
+  // kilim
+  ob(15,80,142,22,P.r); r(15,82,142,1,P.c); r(15,99,142,1,P.c);
+  for (var kx=22; kx<157; kx+=14){
+    for (var dy=-5; dy<=5; dy++){ var w=5-Math.abs(dy); r(kx-w,90+dy,2*w+1,1,P.y); }
+    for (var dy2=-2; dy2<=2; dy2++){ var w2=2-Math.abs(dy2); r(kx-w2,90+dy2,2*w2+1,1,P.u); }
+    r(kx+7,89,1,3,P.c); }
+  for (var fx=15; fx<157; fx+=2) r(fx,102,1,2,P.c);
+  // eşyalar (alt kenar y=76)
+  [['saat',20],['gramofon',38],['radyo',56],['vazo',74],['daktilo',88],['kamera',106],['lamba',124]].forEach(function(a){
+    var s=SPR[a[0]], z=size(s); draw(g,s,a[1],76-z.h); });
+  // kitap yığını
+  ob(137,73,17,3,P.T); r(137,73,17,1,P.h); ob(139,69,14,3,P.r); r(139,69,14,1,P.R); ob(138,65,15,3,P.u); r(138,65,15,1,P.U);
+  r(152,66,1,1,P.Y); r(140,70,10,1,P.y);
+  // fiyat etiketi (saatin üstünde)
+  r(23,58,1,2,P.k); ob(20,55,7,3,P.Y); r(21,56,1,1,P.k); r(23,56,3,1,P.k);
+  // hazine parıltısı
+  if (glint){ r(33,59,1,5,'#ffffff'); r(31,61,5,1,'#ffffff'); r(33,61,1,1,P.Y); r(30,58,1,1,P.Y); r(36,64,1,1,P.Y); }
+  // plak kasası
+  ob(5,103,6,8,P.R); r(6,104,4,3,P.c); ob(12,104,6,7,P.U); r(13,105,1,5,P.l); ob(17,101,5,10,P.y); r(18,103,3,3,P.x);
+  ob(3,110,20,13,P.B); r(3,114,20,1,P.b); r(3,118,20,1,P.b); r(3,110,20,1,'#d09460'); r(6,116,6,1,P.w);
+  // kedi
+  r(116,121,17,1,'#a8834e');
+  ob(120,117,11,4,'#e08a3a'); r(122,117,1,4,'#b8641f'); r(125,117,1,4,'#b8641f'); r(128,117,1,4,'#b8641f');
+  ob(130,115,5,5,'#e08a3a'); r(130,114,1,1,P.k); r(134,114,1,1,P.k); r(131,117,1,1,P.k); r(133,117,1,1,P.k); r(132,119,1,1,'#f29a8f');
+  r(116,119,3,1,'#e08a3a'); r(116,118,1,1,P.k); r(116,120,3,1,P.k);
+  // güvercin
+  r(59,121,10,1,'#a8834e'); ob(60,116,6,4,P.e); r(61,116,3,1,P.E); r(60,119,6,1,P.D);
+  ob(65,113,3,3,P.D); r(66,114,1,1,P.k); r(68,114,1,1,P.y); r(65,116,1,1,P.h); r(62,120,1,1,P.R); r(64,120,1,1,P.R);
+  // teyze
+  r(162,122,24,2,'#a8834e');
+  r(169,119,4,2,P.k); r(177,119,4,2,P.k);
+  r(170,114,3,5,'#d9a88a'); r(177,114,3,5,'#d9a88a');
+  ob(166,99,18,15,'#3a4a6b');
+  for (var px=167; px<184; px+=3) for (var py=101; py<114; py+=3) r(px,py,1,1,'#5b6d94');
+  r(181,99,3,15,'#2a3550');
+  ob(167,84,16,15,P.P); r(180,84,3,15,P.p); r(175,84,1,15,P.p);
+  r(176,87,1,1,P.y); r(176,91,1,1,P.y); r(176,95,1,1,P.y);
+  ob(163,86,3,11,P.P); r(163,97,3,2,P.S); r(163,86,3,1,'#9a74bd');
+  // file çanta
+  r(191,82,2,6,P.n); r(190,84,2,5,P.N); r(191,88,2,12,'#e8f2d9');
+  ob(185,100,11,12,'#e8d9b0');
+  for (var bx=185; bx<196; bx++) for (var by=100; by<112; by++) if((bx+by)%3===0) r(bx,by,1,1,'#b39a68');
+  ob(186,104,3,3,'#f08a24'); ob(190,107,3,3,'#f08a24'); r(186,104,1,1,'#ffc078');
+  r(186,98,1,2,P.k); r(194,98,1,2,P.k); r(187,97,7,1,P.k);
+  ob(184,86,3,10,P.p); r(184,96,3,2,P.S);
+  // baş
+  ob(169,72,11,11,P.S); r(178,73,2,10,'#e3ad85');
+  r(170,79,2,1,'#e89a8a'); r(177,79,2,1,'#e89a8a');
+  r(170,76,4,3,P.k); r(171,77,2,1,'#d3e8f0'); r(175,76,4,3,P.k); r(176,77,2,1,'#d3e8f0'); r(174,77,1,1,P.k);
+  r(173,81,3,1,'#b0645a');
+  ob(167,66,15,6,P.M); r(167,66,15,1,'#f08592'); r(168,72,13,1,P.m);
+  r(166,72,2,9,P.M); r(181,72,2,9,P.M); r(165,72,1,9,P.k); r(183,72,1,9,P.k);
+  r(170,68,1,1,P.Y); r(174,67,1,1,P.Y); r(178,69,1,1,P.Y); r(172,70,1,1,P.c);
+  r(172,83,4,2,P.m); r(173,85,2,1,P.M);
+  // konuşma balonu
+  ob(152,50,45,11,'#ffffff');
+  r(176,61,3,1,'#ffffff'); r(177,62,1,1,'#ffffff');
+  r(175,61,1,1,P.k); r(179,61,1,1,P.k); r(176,62,1,1,P.k); r(178,62,1,1,P.k); r(177,63,1,1,P.k);
+  text('SON FİYAT?',155,53);
+}
+var F={S:['111','100','111','001','111'],O:['111','101','101','101','111'],N:['110','101','101','101','101'],
+  F:['111','100','110','100','100'],'İ':['111','010','010','010','111'],I:['111','010','010','010','111'],
+  Y:['101','101','010','010','010'],A:['010','101','111','101','101'],T:['111','010','010','010','010'],
+  '?':['110','001','010','000','010'],' ':['000','000','000','000','000']};
+function text(s,x,y){
+  for (var n=0;n<s.length;n++){ var ch=s[n], gl=F[ch]||F[' '];
+    for (var j=0;j<5;j++) for (var i=0;i<3;i++) if (gl[j][i]==='1') r(x+i,y+j,1,1,P.k);
+    if (ch==='İ') r(x+1,y-2,1,1,P.k);
+    x+=4; }
+}
+
+scene(false);
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduce){ 
+  (function loop(){ setTimeout(function(){ scene(true); setTimeout(function(){ scene(false); loop(); }, 350); }, 1800); })(); }
+
+// ---------- eşya kartları ----------
+var H='Hazine',N='Nadir',Y='Yaygın',Q='Şüpheli';
+var CATS=[
+ ['Saat ve takı',[
+  ['saat','Kurmalı masa saati','40₺','2.800₺',H],
+  ['cepsaati','Altın cep saati','300₺','4.500₺',H],
+  ['guguklu','Guguklu duvar saati','250₺','900₺',N],
+  ['tespih','Kehribar tespih','60₺','1.500₺ ya da replika',Q],
+  ['gozluk','Yuvarlak çerçeve gözlük','20₺','90₺',Y],
+  ['nazar','Nazar boncuğu','5₺','15₺',Y],
+  ['mucevher','Mücevher kutusu','90₺','İçinden ne çıkarsa','Sürpriz']]],
+ ['Müzik ve elektronik',[
+  ['gramofon','Gramofon','350₺','1.200₺',N],
+  ['plak','Plak','15₺','60₺ (ilk baskı 900₺)',Y],
+  ['radyo','Lambalı radyo','120₺','450₺',Y],
+  ['kaset','Kaset','5₺','25₺',Y],
+  ['telefon','Çevirmeli telefon','100₺','400₺',Y],
+  ['kamera','Analog fotoğraf makinesi','150₺','900₺',N],
+  ['konsol','Retro oyun konsolu','250₺','1.100₺',N],
+  ['durbun','Askeri dürbün','180₺','650₺',Y]]],
+ ['Ev eşyası',[
+  ['vazo','Porselen vazo','80₺','Replika olabilir',Q],
+  ['semaver','Pirinç semaver','400₺','1.800₺',N],
+  ['ayna','Varaklı ayna','220₺','1.300₺ ya da replika',Q],
+  ['lamba','Gaz lambası','30₺','140₺',Y],
+  ['samdan','Pirinç şamdan','90₺','400₺',Y],
+  ['cezve','Bakır cezve','40₺','180₺',Y],
+  ['caydanlik','Emaye çaydanlık','45₺','200₺',Y],
+  ['cay','İnce belli çay bardağı','3₺','12₺',Y],
+  ['utu','Kömür ütüsü','70₺','300₺',Y],
+  ['zil','Pirinç kapı zili','35₺','160₺',Y],
+  ['sepet','Hasır sepet','30₺','90₺',Y],
+  ['saksi','Saksıda sardunya','25₺','40₺',Y]]],
+ ['Oyuncak ve koleksiyon',[
+  ['araba','Teneke oyuncak araba','30₺','850₺',N],
+  ['robot','Kurmalı robot','50₺','1.400₺',N],
+  ['tavla','Sedef kakmalı tavla','150₺','2.200₺ ya da replika',Q],
+  ['kitap','Eski ciltli kitap','10₺','3.000₺ (ilk baskı)',H],
+  ['daktilo','Daktilo','200₺','700₺',Y],
+  ['pipo','Pipo','40₺','260₺',Y]]]
+];
+var BADGE={'Hazine':'b-gold','Sürpriz':'b-gold','Nadir':'b-gold','Yaygın':'b-mut','Şüpheli':'b-red'};
+var root=document.getElementById('items');
+var total=0;
+CATS.forEach(function(cat){
+ var h=document.createElement('h3'); h.className='cat'; h.textContent=cat[0]+' · '+cat[1].length; root.appendChild(h);
+ var box=document.createElement('div'); box.className='items'; root.appendChild(box);
+ cat[1].forEach(function(it){ total++;
+  it=[it[0],it[1],it[2],it[3],it[4],BADGE[it[4]]];
+  var s=SPR[it[0]], z=size(s);
+  var card=document.createElement('article'); card.className='item';
+  var wrap=document.createElement('div'); wrap.className='sprite';
+  var c=document.createElement('canvas'); c.width=z.w; c.height=z.h; c.style.width=(z.w*6)+'px'; c.style.height=(z.h*6)+'px';
+  c.setAttribute('role','img'); c.setAttribute('aria-label',it[1]);
+  draw(c.getContext('2d'),s,0,0); wrap.appendChild(c);
+  card.appendChild(wrap);
+  var h=document.createElement('h3'); h.textContent=it[1]; card.appendChild(h);
+  var b=document.createElement('span'); b.className='badge '+it[5]; b.textContent=it[4]; card.appendChild(b);
+  [['Sabah alış',it[2]],['Gerçek değer',it[3]]].forEach(function(p){
+    var d=document.createElement('div'); d.className='price';
+    var a=document.createElement('span'); a.className='muted'; a.textContent=p[0];
+    var v=document.createElement('span'); v.textContent=p[1]; d.appendChild(a); d.appendChild(v); card.appendChild(d); });
+  box.appendChild(card);
+ });
+});
+document.getElementById('count').textContent=total;
+
+// ---------- müşteriler ----------
+function painter(ctx){
+  var o={};
+  o.r=function(x,y,w,h,c){ ctx.fillStyle=c; ctx.fillRect(x,y,w,h); };
+  o.ob=function(x,y,w,h,c){ o.r(x-1,y-1,w+2,h+2,P.k); o.r(x,y,w,h,c); };
+  return o;
+}
+function has(c,a){ return c.acc.indexOf(a)>=0; }
+
+function body(ctx,c){
+  var p=painter(ctx), r=p.r, ob=p.ob, K=P.k;
+  r(4,46,20,1,'rgba(43,29,22,.25)');
+  if (has(c,'backpack')){ ob(18,18,5,11,'#d64541'); r(18,18,5,1,'#e8675a'); }
+  // alt
+  if (c.bottomType==='skirt'){ r(10,39,3,4,c.leg); r(15,39,3,4,c.leg); ob(8,29,12,11,c.bottom); r(17,29,3,11,c.bottomD); }
+  else if (c.bottomType==='shorts'){ r(10,35,3,8,c.skin); r(15,35,3,8,c.skin); ob(9,29,4,6,c.bottom); ob(15,29,4,6,c.bottom); }
+  else { ob(9,29,4,14,c.bottom); ob(15,29,4,14,c.bottom); r(17,29,2,14,c.bottomD); }
+  ob(9,43,4,2,c.shoe); ob(15,43,4,2,c.shoe);
+  // gövde ve kollar
+  ob(5,18,2,10,c.top); r(5,28,2,2,c.skin);
+  if (has(c,'phone')){ ob(21,11,2,9,c.top); r(21,9,2,2,c.skin); ob(20,4,3,5,P.x); r(21,5,1,3,P.l); }
+  else { ob(21,18,2,10,c.top); r(21,28,2,2,c.skin); }
+  ob(8,17,12,13,c.top); r(17,17,3,13,c.topD);
+  if (c.pattern) for (var x=9;x<17;x+=3) for (var y=19;y<29;y+=3) r(x+(y%2),y,1,1,c.pattern);
+  if (has(c,'vest')){ r(8,17,3,13,c.vest); r(17,17,3,13,c.vest); }
+  if (has(c,'tie')){ r(13,18,2,1,P.r); r(13,19,2,6,P.R); }
+  if (has(c,'hoodie')){ r(12,22,4,1,c.topD); r(12,18,1,4,P.c); r(15,18,1,4,P.c); }
+  if (has(c,'camera')){ r(10,17,1,5,K); r(17,17,1,5,K); ob(11,22,6,4,P.d); r(13,23,2,2,P.l); r(15,22,1,1,P.e); }
+  if (has(c,'lupe')){ r(22,28,1,3,P.W); ob(22,24,4,4,P.G); r(23,25,2,2,'#d3e8f0'); }
+  if (has(c,'file')){ r(0,27,1,2,K); r(5,27,1,2,K); r(1,26,4,1,K); ob(0,29,6,8,'#e8d9b0'); r(1,31,1,1,'#f08a24'); r(3,33,2,2,'#f08a24'); r(4,22,1,7,'#e8f2d9'); r(4,19,1,3,P.N); }
+  if (has(c,'backpack')) r(9,18,1,10,'#a8322c');
+  // baş
+  r(12,15,4,3,c.skin);
+  if (c.hair==='long'){ ob(7,6,14,12,c.hairC); }
+  ob(9,6,10,10,c.skin); r(17,7,2,9,c.skinD);
+  r(11,10,1,2,K); r(16,10,1,2,K); r(13,13,3,1,'#9a4a40');
+  if (has(c,'beard')){ r(9,12,10,4,c.beard); r(11,16,6,1,c.beard); r(13,13,3,1,K); }
+  if (has(c,'mustache')) r(12,12,5,1,c.hairC);
+  if (c.hair==='short'){ ob(9,5,10,3,c.hairC); r(9,8,1,3,c.hairC); r(18,8,1,2,c.hairC); }
+  if (c.hair==='long'){ ob(9,4,10,3,c.hairC); r(9,7,2,2,c.hairC); }
+  if (c.hair==='bald'){ r(9,8,1,4,c.hairC); r(18,8,1,4,c.hairC); r(11,6,3,1,'#ffe9d6'); }
+  if (c.hair==='scarf'){ ob(8,4,12,5,P.M); r(8,4,12,1,'#f08592'); r(8,9,2,8,P.M); r(18,9,2,8,P.M); r(7,9,1,8,K); r(20,9,1,8,K); r(9,9,10,1,P.m); r(11,6,1,1,P.Y); r(15,5,1,1,P.Y); r(13,16,3,2,P.m); }
+  if (c.hair==='cap'){ ob(8,4,12,3,c.capC); r(7,7,13,1,c.capD); r(9,8,1,2,c.hairC); r(18,8,1,2,c.hairC); }
+  if (c.hair==='sunhat'){ r(9,7,1,3,c.hairC); r(18,7,1,3,c.hairC); ob(3,6,22,1,c.capC); ob(9,2,10,4,c.capC); r(9,5,10,1,P.R); }
+  if (has(c,'glasses')){ r(10,9,3,3,K); r(11,10,1,1,'#d3e8f0'); r(15,9,3,3,K); r(16,10,1,1,'#d3e8f0'); r(13,10,2,1,K); }
+  if (has(c,'sunglasses')){ r(10,9,8,3,K); r(11,10,1,1,P.D); r(16,10,1,1,P.D); }
+  if (has(c,'headphones')){ r(9,3,10,1,P.d); r(8,4,1,4,P.d); r(19,4,1,4,P.d); ob(7,8,2,4,P.R); ob(19,8,2,4,P.R); }
+  if (has(c,'sunburn')){ r(10,12,2,1,'#f29a8f'); r(16,12,2,1,'#f29a8f'); r(13,11,2,1,'#f29a8f'); }
+}
+
+function portrait(ctx,c,ex){
+  var p=painter(ctx), r=p.r, ob=p.ob, K=P.k, br=c.brow||c.hairC;
+  r(0,0,24,24,c.bg);
+  if (c.hair==='long'){ r(3,4,18,17,c.hairC); r(2,5,1,15,K); r(21,5,1,15,K); }
+  if (has(c,'backpack')){ r(2,21,3,3,'#d64541'); r(19,21,3,3,'#d64541'); }
+  ob(3,21,18,3,c.top); r(16,21,5,3,c.topD);
+  if (has(c,'vest')){ r(3,21,4,3,c.vest); r(17,21,4,3,c.vest); }
+  if (has(c,'tie')) r(11,21,2,3,P.R);
+  r(10,18,4,3,c.skin);
+  ob(5,4,14,14,c.skin); r(16,5,3,13,c.skinD);
+  if (has(c,'beard')){ r(5,13,14,5,c.beard); r(8,18,8,1,c.beard); }
+  if (has(c,'mustache')) r(8,13,8,1,c.hairC);
+  var M='#9a4a40';
+  if (ex==='kizgin'){
+    r(7,7,1,1,br); r(8,8,1,1,br); r(9,9,2,1,br); r(16,7,1,1,br); r(15,8,1,1,br); r(13,9,2,1,br);
+    r(8,10,2,1,K); r(14,10,2,1,K);
+    r(9,15,6,1,M); r(8,16,1,1,M); r(15,16,1,1,M);
+    r(6,12,2,1,'#e0675d'); r(16,12,2,1,'#e0675d');
+    r(20,2,1,3,P.R); r(19,3,3,1,P.R); r(21,5,1,1,P.R); r(18,1,1,1,P.R);
+  } else if (ex==='ikna'){
+    r(7,10,1,1,K); r(8,9,2,1,K); r(10,10,1,1,K); r(13,10,1,1,K); r(14,9,2,1,K); r(16,10,1,1,K);
+    r(7,7,3,1,br); r(14,7,3,1,br);
+    r(9,13,1,1,K); r(10,14,4,1,K); r(14,13,1,1,K); r(10,15,4,1,M);
+    r(6,12,2,1,'#f29a8f'); r(16,12,2,1,'#f29a8f');
+    r(20,3,1,1,P.y); r(19,4,3,1,P.y); r(20,5,1,1,P.y);
+  } else {
+    r(7,6,3,1,br); r(14,6,3,1,br);
+    r(7,9,3,3,K); r(8,10,1,1,'#ffffff'); r(14,9,3,3,K); r(15,10,1,1,'#ffffff');
+    r(11,14,2,3,K); r(11,15,2,1,M);
+    r(19,7,1,2,P.l); r(19,9,1,1,'#bcd6f7');
+  }
+  if (c.hair==='short'){ ob(5,3,14,3,c.hairC); r(5,6,1,3,c.hairC); r(18,6,1,3,c.hairC); r(8,3,3,1,c.hairC); }
+  if (c.hair==='long'){ ob(5,2,14,3,c.hairC); r(5,5,3,2,c.hairC); }
+  if (c.hair==='bald'){ r(5,7,1,5,c.hairC); r(18,7,1,5,c.hairC); r(8,5,3,1,'#ffe9d6'); }
+  if (c.hair==='scarf'){ ob(4,2,16,4,P.M); r(4,2,16,1,'#f08592'); r(3,6,2,12,P.M); r(19,6,2,12,P.M); r(5,6,14,1,P.m); r(7,3,1,1,P.Y); r(12,4,1,1,P.Y); r(16,3,1,1,P.Y); r(10,19,4,2,P.m); }
+  if (c.hair==='cap'){ ob(4,1,16,4,c.capC); r(4,1,16,1,'#7d858d'); r(3,5,17,1,c.capD); r(5,6,1,3,c.hairC); r(18,6,1,3,c.hairC); }
+  if (c.hair==='sunhat'){ r(5,6,1,3,c.hairC); r(18,6,1,3,c.hairC); ob(5,0,14,4,c.capC); r(5,3,14,1,P.R); ob(0,4,24,1,c.capC); }
+  if (has(c,'glasses')){ r(7,9,4,1,K); r(7,12,4,1,K); r(7,9,1,4,K); r(10,9,1,4,K); r(13,9,4,1,K); r(13,12,4,1,K); r(13,9,1,4,K); r(16,9,1,4,K); r(11,10,2,1,K); }
+  if (has(c,'sunglasses')){ r(6,9,5,3,K); r(13,9,5,3,K); r(11,10,2,1,K); r(7,10,1,1,P.D); r(14,10,1,1,P.D); }
+  if (has(c,'headphones')){ r(5,1,14,1,P.d); r(4,2,1,5,P.d); r(19,2,1,5,P.d); ob(3,7,2,5,P.R); ob(19,7,2,5,P.R); }
+  if (has(c,'sunburn')) r(11,11,2,1,'#f29a8f');
+}
+
+var CUST=[
+ {ad:'Teyze', butce:'Orta', sabir:'Yüksek', soz:'Son fiyat ne yavrum?', bg:'#f6d9c9',
+  skin:'#f0c39a', skinD:'#e3ad85', hair:'scarf', hairC:'#6a5a4c', brow:'#6a5a4c', top:'#7b4fa0', topD:'#5e3a7e',
+  bottom:'#3a4a6b', bottomD:'#2a3550', bottomType:'skirt', leg:'#d9a88a', shoe:P.k, acc:['glasses','file']},
+ {ad:'Öğrenci', butce:'Düşük', sabir:'Düşük', soz:'Abi 50 olmaz mı, öğrenciyim.', bg:'#cfe8e2',
+  skin:'#e8b48a', skinD:'#cf9a70', hair:'short', hairC:'#3a2414', top:'#3fa08f', topD:'#2e7d73',
+  bottom:'#24407a', bottomD:'#1a2f5c', shoe:'#f4efe6', acc:['headphones','backpack','hoodie']},
+ {ad:'Esnaf', butce:'Düşük', sabir:'Yüksek', soz:'Bunu kimse almaz, sana iyilik yapıyorum.', bg:'#e7dcc6',
+  skin:'#d9a07a', skinD:'#bd845e', hair:'cap', hairC:'#2b1d16', capC:'#5d646c', capD:'#3a3f45', top:'#d9cfbd', topD:'#bfb39d',
+  vest:'#6b4226', bottom:'#3a3f45', bottomD:'#2a2e33', shoe:'#4a2c1a', acc:['mustache','vest']},
+ {ad:'Turist', butce:'Yüksek', sabir:'Düşük', soz:'How much? Çok güzel!', bg:'#ffe1b5',
+  skin:'#f6d3c0', skinD:'#e6b9a3', hair:'sunhat', hairC:'#e8c25a', capC:'#efd9a0', capD:'#c9b277', top:'#f08a24', topD:'#c96e18', pattern:'#fff1a8',
+  bottom:'#d9cfbd', bottomType:'shorts', shoe:'#8f5a33', acc:['camera','sunburn']},
+ {ad:'Koleksiyoncu', butce:'Yüksek', sabir:'Orta', soz:'Bu damga... ilk seri bu.', bg:'#e9e0cf',
+  skin:'#e8b48a', skinD:'#cf9a70', hair:'bald', hairC:'#d3d8dc', brow:'#9aa3ab', beard:'#d3d8dc', top:'#8a6a3c', topD:'#6b5230', pattern:'#a8834e',
+  bottom:'#4a2c1a', bottomD:'#3a2214', shoe:P.k, acc:['beard','glasses','lupe','tie']},
+ {ad:'Fenomen', butce:'Orta', sabir:'Düşük', soz:'Video çekelim, indirim yapar mısın?', bg:'#f7d3e4',
+  skin:'#f0c39a', skinD:'#e3ad85', hair:'long', hairC:'#e35d6a', brow:'#b83a4e', top:'#f4efe6', topD:'#d9cfbd',
+  bottom:'#141414', bottomD:'#000000', shoe:'#ffffff', acc:['sunglasses','phone']}
+];
+var EXP=[['kizgin','Kızgın'],['ikna','İkna oldu'],['saskin','Şaşkın']];
+var cbox=document.getElementById('custs');
+CUST.forEach(function(c){
+  var card=document.createElement('article'); card.className='cust';
+  var full=document.createElement('canvas'); full.width=28; full.height=48; full.className='full';
+  full.setAttribute('role','img'); full.setAttribute('aria-label',c.ad+' boydan');
+  body(full.getContext('2d'),c); card.appendChild(full);
+  var info=document.createElement('div'); info.className='cinfo';
+  var h=document.createElement('h3'); h.textContent=c.ad; info.appendChild(h);
+  var q=document.createElement('p'); q.className='quote'; q.textContent='“'+c.soz+'”'; info.appendChild(q);
+  var st=document.createElement('p'); st.className='muted stat'; st.textContent='Bütçe: '+c.butce+' · Sabır: '+c.sabir; info.appendChild(st);
+  var faces=document.createElement('div'); faces.className='faces';
+  EXP.forEach(function(e){
+    var f=document.createElement('figure');
+    var pc=document.createElement('canvas'); pc.width=24; pc.height=24;
+    pc.setAttribute('role','img'); pc.setAttribute('aria-label',c.ad+' '+e[1]);
+    portrait(pc.getContext('2d'),c,e[0]); f.appendChild(pc);
+    var fc=document.createElement('figcaption'); fc.textContent=e[1]; f.appendChild(fc);
+    faces.appendChild(f); });
+  info.appendChild(faces); card.appendChild(info); cbox.appendChild(card);
+});
+
+// ---------- palet ----------
+var pal=document.getElementById('pal');
+Object.keys(P).forEach(function(k){ var i=document.createElement('i'); i.style.background=P[k]; i.title=P[k]; pal.appendChild(i); });
+})();
+</script>

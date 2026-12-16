@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hurdadan Hazine</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbe9cf;--card:#fff;--ink:#2b2f45;--muted:#8a7d6e;--line:#ecd9bc;
+  --red:#e5484d;--red2:#b0303a;--green:#3fa86b;--green2:#2b7a4b;
+  --blue:#5b8cff;--blue2:#3a5fc4;--gold:#f5b83d;--gold2:#c98a12;--wood:#c98b55;--wood2:#9a6236;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Nunito,system-ui,sans-serif;color:var(--ink);font-weight:800}
+#app{max-width:440px;margin:0 auto;padding:10px 16px 48px;min-height:100vh}
+.hud{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 8px}
+.pill{background:var(--card);border-radius:999px;padding:6px 11px;font-size:14px;box-shadow:0 2px 0 var(--line);white-space:nowrap}
+.pill b{font-weight:900}
+h2{font-weight:900;font-size:22px;margin:10px 0 2px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.card{background:var(--card);border-radius:18px;padding:12px;margin:10px 0;box-shadow:0 3px 0 var(--line)}
+.row{display:flex;align-items:center;gap:10px}
+.icon{font-size:34px;width:50px;height:50px;display:grid;place-items:center;background:#fff4e2;border-radius:14px;flex:none}
+.grow{flex:1;min-width:0}
+.name{font-weight:900;font-size:16px}
+.small{font-size:12.5px;color:var(--muted);font-weight:700}
+.quote{font-style:italic;font-size:13px;color:#5e5446;margin-top:4px;font-weight:700}
+.tag{display:inline-block;font-size:11.5px;font-weight:900;padding:2px 8px;border-radius:999px;margin:4px 4px 0 0}
+.t-bad{background:#ffe1e1;color:var(--red2)}.t-mid{background:#fff1cf;color:#8a5a00}.t-good{background:#dff5e7;color:var(--green2)}
+.t-gold{background:linear-gradient(90deg,#ffe48a,#ffc94a);color:#6b4500}.t-fake{background:#ece4ff;color:#5a3fb0}
+.btns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+button{font-family:inherit;font-weight:900;font-size:14px;border:0;border-radius:14px;padding:10px 12px;cursor:pointer;color:#fff;background:var(--blue);box-shadow:0 4px 0 var(--blue2);transition:transform .06s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blue2)}
+button:disabled{opacity:.45;cursor:default}
+button.g{background:var(--green);box-shadow:0 4px 0 var(--green2)}
+button.r{background:var(--red);box-shadow:0 4px 0 var(--red2)}
+button.y{background:var(--gold);box-shadow:0 4px 0 var(--gold2);color:#4a3000}
+button.w{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--line)}
+button.big{width:100%;font-size:17px;padding:14px;margin-top:12px}
+.flex1{flex:1}
+/* tezgah */
+.stall{margin:8px 0 4px;border-radius:18px;overflow:hidden;box-shadow:0 3px 0 var(--line);background:#fff}
+.awning{height:34px;background:repeating-linear-gradient(90deg,var(--red) 0 28px,#fff6e8 28px 56px);position:relative}
+.awning:after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:radial-gradient(circle at 14px 0,var(--red) 13px,transparent 14px) 0 0/56px 12px,radial-gradient(circle at 42px 0,#fff6e8 13px,transparent 14px) 0 0/56px 12px}
+.table{padding:20px 10px 8px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:60px;background:linear-gradient(#fffaf2,#fffaf2 70%,var(--wood) 70%,var(--wood2))}
+.table span{font-size:26px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.12))}
+/* müşteri */
+.cust{display:flex;gap:12px;align-items:flex-start}
+.face{font-size:52px;line-height:1}
+.bubble{background:#fff4e2;border-radius:16px;padding:10px 12px;position:relative;font-size:15px;margin-top:4px}
+.bubble:before{content:"";position:absolute;left:-8px;top:14px;border:8px solid transparent;border-right-color:#fff4e2;border-left:0}
+.offer{font-size:30px;font-weight:900;text-align:center;margin:10px 0 2px}
+.offer small{font-size:13px;color:var(--muted);display:block;font-weight:800}
+.hearts{letter-spacing:2px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.info div{background:#fbf5ec;border-radius:12px;padding:7px 9px;font-size:12.5px;color:var(--muted)}
+.info b{display:block;color:var(--ink);font-size:16px}
+input[type=range]{width:100%;accent-color:var(--blue);margin:10px 0 2px}
+.counter{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.counter b{font-size:22px}
+.log{font-size:13px;color:var(--muted);margin-top:6px}
+.result{text-align:center;font-size:17px;padding:6px 0}
+.sum-line{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.sum-line:last-child{border:0}
+.pos{color:var(--green2)}.neg{color:var(--red2)}
+.banner{background:linear-gradient(135deg,#ffe48a,#ffb84a);border-radius:18px;padding:14px;text-align:center;font-size:16px;margin:10px 0;box-shadow:0 3px 0 #e0a13a}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;max-width:90vw;z-index:20;animation:pop .25s}
+@keyframes pop{from{transform:translate(-50%,20px);opacity:0}}
+.tabs{display:flex;gap:6px;margin:6px 0}
+.tabs button{flex:1;padding:8px}
+.empty{color:var(--muted);text-align:center;padding:14px;font-size:14px}
+.reset{background:none;box-shadow:none;color:var(--muted);font-size:12px;text-decoration:underline;padding:4px;margin:20px auto 0;display:block}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ====== VERİ ======
+const ITEMS = [
+  {n:'Eski plak',i:'💿',b:[60,220],fake:0,ant:0},
+  {n:'Pikap',i:'📻',b:[400,1400],fake:0,ant:1},
+  {n:'Tüplü TV',i:'📺',b:[150,600],fake:0,ant:0},
+  {n:'Retro konsol',i:'🕹️',b:[300,1500],fake:.15,ant:1},
+  {n:'Bakır cezve',i:'🫖',b:[80,350],fake:.1,ant:1},
+  {n:'Cep saati',i:'⏱️',b:[300,2200],fake:.3,ant:1},
+  {n:'Deri ceket',i:'🧥',b:[200,900],fake:.25,ant:0},
+  {n:'Kristal vazo',i:'🏺',b:[150,1200],fake:.2,ant:1},
+  {n:'Daktilo',i:'⌨️',b:[350,1300],fake:0,ant:1},
+  {n:'Eski fotoğraf makinesi',i:'📷',b:[250,1600],fake:.1,ant:1},
+  {n:'Porselen tabak seti',i:'🍽️',b:[150,900],fake:.2,ant:1},
+  {n:'Vintage gözlük',i:'🕶️',b:[80,500],fake:.3,ant:0},
+  {n:'El dokuma halı',i:'🧶',b:[500,3000],fake:.25,ant:1},
+  {n:'Pul albümü',i:'📔',b:[100,1800],fake:0,ant:1},
+  {n:'Kurmalı oyuncak',i:'🤖',b:[60,600],fake:0,ant:1},
+  {n:'Eski bisiklet',i:'🚲',b:[300,1100],fake:0,ant:0},
+  {n:'Gaz lambası',i:'🪔',b:[70,400],fake:.1,ant:1},
+  {n:'Gitar',i:'🎸',b:[400,2000],fake:.2,ant:0},
+  {n:'Çay takımı',i:'🍵',b:[80,350],fake:0,ant:0},
+  {n:'Duvar saati',i:'🕰️',b:[250,1500],fake:.15,ant:1},
+];
+const COND = [
+  {n:'Kırık',m:.3,c:'t-bad'},{n:'Yıpranmış',m:.65,c:'t-mid'},
+  {n:'İyi',m:1,c:'t-good'},{n:'Kusursuz',m:1.45,c:'t-good'}];
+const SOURCES = [
+  ['🏠','Ev boşaltma',['Rahmetli dedemin evinden, hepsi gidecek.','Taşınıyoruz, ne verirsen.','Bodrumda buldum, bilmiyorum ne olduğunu.']],
+  ['🛒','Hurdacı Rıza',['Abi bunu çöpten çıkardım, sağlam gibi.','Sana özel fiyat, kimseye söyleme.','Dün akşam geldi bu, bak bak.']],
+  ['📱','İlan',['Babamdan kaldı, acil satılık.','Pazarlık payı vardır.','Çalışıp çalışmadığını bilmiyorum.']],
+  ['🚗','Garaj satışı',['Yer açıyoruz, beğendiğini al.','Hepsi temiz, kullanılmamış gibi.','Çocuklar büyüdü, gerek kalmadı.']],
+  ['📦','Miras kalanlar',['Kardeşimle bölüşemedik, satıp parayı bölücez.','Annemin çeyizinden.','Kimse istemedi, sen al.']],
+];
+const CTYPES = {
+  teyze:{w:24,f:['👵','🧕'],names:['Fatma Teyze','Nermin Teyze','Hayriye Teyze','Saadet Abla'],mul:.9,open:.42,pat:4,
+    open_l:['Evladım bu ne kadar? Ben {o} veririm, fazla bile.','Bizim zamanımızda bunlar beş kuruştu. {o} olur mu?','Torunuma alcam, {o} yap da hayır dua al.'],
+    up_l:['Peki peki, {o} olsun, daha fazla yok vallahi.','Ay sen de çok inatçıymışsın. {o}?','Emekli maaşıyla geçiniyoruz yavrum, {o}.'],
+    mad_l:['Tövbe tövbe! Bu fiyata altın alırım!','Haram olsun! Yandaki tezgaha gidiyorum.'],
+    ok_l:['Hayırlı işler evladım, bereketli olsun.','Allah kazancını artırsın yavrum.']},
+  ogrenci:{w:20,f:['🧑‍🎓','👩‍🎓'],names:['Ege','Zeynep','Berk','Defne'],mul:.7,open:.55,pat:2,
+    open_l:['Abi bu çok aesthetic ya, {o} olur mu?','Bursum yatmadı daha, {o} veresem?','Odama koycam, {o} var bende.'],
+    up_l:['Tamam son {o}, cüzdanım ağlıyor.','Yemek paramdan kısıp {o} yapayım?'],
+    mad_l:['Abi o parayla 3 ay makarna yerim, sağ ol.','Pas geçiyorum ya.'],
+    ok_l:['Efsane ya, teşekkürler!','Hikayeye atcam bunu!']},
+  esnaf:{w:15,f:['🧔','👨‍🦳'],names:['Antikacı Selim','Hurdacı Kemal','Komisyoncu Necdet'],mul:.72,open:.38,pat:4,
+    open_l:['Bunu kim alır kardeşim? {o} veririm, o da hatırın için.','Bende bundan 10 tane var. {o}, nakit.','Mal ortada, {o} veririm, düşün.'],
+    up_l:['Peki kardeşim, {o}. Ben de ekmek parası kazanıcam.','{o}. Bu son, vallahi billahi.'],
+    mad_l:['Sen bu işi bilmiyorsun kardeşim.','Bu fiyata sen sat, ben bakayım.'],
+    ok_l:['Hayırlısı, el sıkıştık.','Bereket versin, yine gelirim.']},
+  turist:{w:12,f:['👱‍♂️','👩‍🦰'],names:['Hans','Emily','Lucas','Sofia'],mul:1.6,open:.78,pat:2,
+    open_l:['Hello! Very nice! {o} lira, okay?','Ooh, authentic! I give {o}?'],
+    up_l:['Hmm... {o}, final, okay?','Okay okay, {o}!'],
+    mad_l:['Too expensive, sorry!','No no, thank you!'],
+    ok_l:['Teşekkürler! Çok güzel!','Wonderful, thank you!']},
+  koleksiyoncu:{w:15,f:['🧐','👨‍💼'],names:['Koleksiyoncu Cemil Bey','Müzayedeci Leyla Hanım','Profesör Orhan'],mul:1.3,open:.62,pat:3,expert:1,
+    open_l:['Hmm, ilginç bir parça. {o} teklif ediyorum.','Uzun zamandır böyle bir şey arıyordum. {o}?'],
+    up_l:['Peki, {o}. Ama bu son teklifim.','Değerini biliyorsunuz anlaşılan. {o}.'],
+    mad_l:['Piyasayı bilmiyorsunuz. İyi günler.','Bu fiyat ciddi olamaz.'],
+    ok_l:['Mükemmel, koleksiyonuma yakışacak.','İyi bir alışveriş oldu.'],
+    fake_l:'Bu replika, belli. Ona göre {o} veririm.',
+    gem_l:'Aman Allahım... bu gerçek mi? {o} veririm, hemen!'},
+  fenomen:{w:7,f:['🤳'],names:['@gezgin.deniz','@vintage.ece','@pazar.turu'],mul:1.1,open:.6,pat:2,fenomen:1,
+    open_l:['Selam! Kamera açık bu arada 📸 {o} olur mu?','Takipçilerim bunu çok sevecek! {o}?'],
+    up_l:['Hmm tamam, {o}, ama videoda güzel konuş 😅','{o} son, yoksa “kazıkçı esnaf” diye çekerim 😂'],
+    mad_l:['Bunu kesin videoya koyuyorum 😤','Pahalı ya, takipçilerime söyleyeceğim.'],
+    ok_l:['Süpersin! Seni videoda etiketliyorum 🔥','Bu tezgah efsane, herkese önereceğim!']},
+};
+const UPG = [
+  {id:'stall',n:'Büyük tezgah',i:'⛺',d:'+2 müşteri/gün, +3 stok, +1 sabah teklifi',costs:[1500,4000,9000]},
+  {id:'lupa',n:'Usta lupası',i:'🔍',d:'+2 günlük inceleme hakkı',costs:[800,2500,6000]},
+  {id:'permit',n:'Belediye ruhsatı',i:'📜',d:'Zabıta artık ceza yazmaz',costs:[1200]},
+];
+const GOAL = 25000;
+
+// ====== YARDIMCI ======
+const R=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const r5=x=>Math.max(5,Math.round(x/5)*5);
+const tl=x=>x.toLocaleString('tr-TR')+'₺';
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const fill=(s,o)=>s.replace('{o}','<b>'+tl(o)+'</b>');
+function wpick(obj){let t=0;for(const k in obj)t+=obj[k].w;let r=Math.random()*t;for(const k in obj){r-=obj[k].w;if(r<=0)return k}return Object.keys(obj)[0]}
+let uidc=Date.now();
+
+function makeItem(){
+  const t=pick(ITEMS), ci=wpick({0:{w:20},1:{w:35},2:{w:30},3:{w:15}});
+  const fake=Math.random()<t.fake, gem=!fake&&t.ant&&Math.random()<.07;
+  const base=R(t.b[0],t.b[1]), cm=COND[ci].m;
+  const val=r5(base*cm*(fake?.15:1)*(gem?6:1));             // gerçek değer (uzman gözü)
+  const perc=r5(base*cm*(fake?1:1)*(gem?1.4:1));             // sıradan müşterinin algıladığı değer
+  const ask=r5((t.b[0]+t.b[1])/2*R(.4,.85));
+  const s=pick(SOURCES);
+  return {uid:++uidc,t:ITEMS.indexOf(t),ci,fake,gem,val,perc,ask,src:s[0]+' '+s[1],q:pick(s[2]),seen:false,haggled:false,cost:0};
+}
+const T=it=>ITEMS[it.t];
+
+// ====== DURUM ======
+const SAVE='hurdadan-hazine-v1';
+let S;
+function fresh(){return {day:1,money:1500,rep:40,lupa:3,upg:{stall:0,lupa:0,permit:0},stock:[],offers:[],phase:'buy',
+  queue:0,cust:null,sales:[],ev:[],buzz:0,complaints:[],won:false,tab:'buy',totalSold:0,gems:0}}
+function save(){try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
+function load(){try{const d=localStorage.getItem(SAVE);if(d)return JSON.parse(d)}catch(e){}return null}
+const maxStock=()=>6+S.upg.stall*3;
+const maxLupa=()=>3+S.upg.lupa*2;
+const rent=()=>100+S.upg.stall*80;
+
+function newDay(){
+  S.phase='buy';S.tab='buy';S.lupa=maxLupa();S.sales=[];S.ev=[];
+  S.offers=Array.from({length:4+S.upg.stall},makeItem);
+}
+
+// ====== ALIM ======
+function inspect(uid,list){
+  const it=(list==='stock'?S.stock:S.offers).find(x=>x.uid===uid);
+  if(!it||it.seen||S.lupa<=0)return;
+  S.lupa--;it.seen=true;
+  if(it.gem)toast('💎 HAZİNE! '+T(it).n+' gerçek bir antika çıktı!');
+  else if(it.fake)toast('🕵️ Replika çıktı. Dikkat!');
+}
+function buy(uid){
+  const it=S.offers.find(x=>x.uid===uid);if(!it)return;
+  if(S.stock.length>=maxStock())return toast('Tezgah dolu! Önce satış yap veya tezgahı büyüt.');
+  if(S.money<it.ask)return toast('Paran yetmiyor.');
+  S.money-=it.ask;it.cost=it.ask;S.stock.push(it);S.offers=S.offers.filter(x=>x!==it);
+}
+function haggleSeller(uid){
+  const it=S.offers.find(x=>x.uid===uid);if(!it||it.haggled)return;
+  it.haggled=true;
+  if(Math.random()<.5){it.ask=r5(it.ask*.7);it.q='Tamam be, '+tl(it.ask)+' olsun. Hayrını gör.'}
+  else it.q=pick(['Olmaz abi, o fiyat son.','Yok yok, ben bunu iyi biliyorum.','Ucuza gitmez bu, kusura bakma.']);
+}
+function buyUpg(id){
+  const u=UPG.find(x=>x.id===id),lv=S.upg[id];if(lv>=u.costs.length)return;
+  const c=u.costs[lv];if(S.money<c)return toast('Paran yetmiyor.');
+  S.money-=c;S.upg[id]++;if(id==='lupa')S.lupa+=2;
+  if(id==='stall')S.offers.push(makeItem());
+  toast(u.i+' '+u.n+' alındı!');
+}
+
+// ====== SATIŞ ======
+function openStall(){
+  if(!S.stock.length)return toast('Tezgahta mal yok! Önce bir şeyler al.');
+  S.phase='sell';
+  S.queue=clamp(3+S.upg.stall*2+Math.floor(S.rep/25)+S.buzz,2,16);S.buzz=0;
+  nextCust();
+}
+function nextCust(){
+  if(S.queue<=0||!S.stock.length){S.cust=null;return endDay()}
+  S.queue--;
+  const tk=wpick(CTYPES),ct=CTYPES[tk];
+  let it;
+  if(ct.expert){const a=S.stock.filter(x=>T(x).ant);it=a.length?pick(a):pick(S.stock)}
+  else it=pick(S.stock);
+  const perceived=ct.expert?it.val:it.perc;
+  const max=r5(perceived*ct.mul*R(.85,1.15)*(1+(S.rep-50)/400));
+  const offer=Math.min(max,r5(max*ct.open*R(.9,1.1)));
+  let line=fill(pick(ct.open_l),offer);
+  if(ct.expert&&it.fake)line=fill(ct.fake_l,offer);
+  if(ct.expert&&it.gem)line=fill(ct.gem_l,offer);
+  S.cust={tk,face:pick(ct.f),name:pick(ct.names),uid:it.uid,max,offer,pat:ct.pat,patMax:ct.pat,line,done:false,result:'',told:false,last:null};
+}
+const custItem=()=>S.stock.find(x=>x.uid===S.cust.uid);
+
+function counter(p){
+  const c=S.cust,ct=CTYPES[c.tk];if(c.done)return;
+  p=r5(p);
+  if(p<=c.offer)return deal(p);
+  if(p<=c.max&&Math.random()<.85-.1*(c.patMax-c.pat))return deal(p);
+  const greedy=p/c.max;
+  c.pat-=greedy>1.8?2:1;c.last=p;
+  if(c.pat<=0)return leave(true);
+  const step=greedy>1.4?R(.15,.3):R(.35,.6);
+  c.offer=Math.min(c.max,Math.max(c.offer+5,r5(c.offer+(c.max-c.offer)*step)));
+  c.line=(greedy>1.8?'😤 Ne?! '+tl(p)+' mi? ':'')+fill(pick(ct.up_l),c.offer);
+}
+function deal(p){
+  const c=S.cust,ct=CTYPES[c.tk],it=custItem();
+  S.money+=p;S.stock=S.stock.filter(x=>x!==it);S.totalSold++;
+  S.sales.push({n:T(it).n,i:T(it).i,cost:it.cost,price:p,who:c.name});
+  if(it.gem&&ct.expert)S.gems++;
+  c.done=true;c.happy=true;
+  c.result='🤝 '+tl(p)+' karşılığında sattın! <span class="'+(p-it.cost>=0?'pos':'neg')+'">('+(p-it.cost>=0?'+':'')+tl(p-it.cost)+')</span>';
+  c.line=pick(ct.ok_l);
+  S.rep=clamp(S.rep+(p<=c.max*.85?2:1),0,100);
+  if(ct.fenomen){S.buzz+=3;S.rep=clamp(S.rep+6,0,100);S.ev.push('🤳 '+c.name+' seni videosuna koydu! Yarın tezgah kalabalık olacak. (+6 itibar)')}
+  if(it.fake&&!c.told&&!ct.expert)S.complaints.push({who:c.name,price:p,n:T(it).n,knew:it.seen});
+}
+function leave(angry){
+  const c=S.cust,ct=CTYPES[c.tk];
+  c.done=true;c.happy=false;
+  c.line=angry?pick(ct.mad_l):'Peki, kolay gelsin.';
+  c.result=angry?'💢 Müşteri kızıp gitti.':'👋 Müşteriyi gönderdin.';
+  if(angry){S.rep=clamp(S.rep-(ct.fenomen?6:1),0,100);
+    if(ct.fenomen)S.ev.push('📉 '+c.name+' seni “kazıkçı esnaf” diye paylaştı. (−6 itibar)')}
+}
+function tellFake(){
+  const c=S.cust,ct=CTYPES[c.tk],it=custItem();if(c.done||c.told)return;
+  c.told=true;S.rep=clamp(S.rep+3,0,100);
+  c.max=r5(Math.max(it.val*2.2,c.max*.3));c.offer=Math.min(c.offer,r5(c.max*.6));
+  c.line='Dürüstlüğün için sağ ol, takdir ettim. O zaman '+'<b>'+tl(c.offer)+'</b> vereyim, süs olarak durur.';
+}
+
+// ====== GÜN SONU ======
+function endDay(){
+  S.phase='sum';
+  const r=rent();S.money-=r;S.ev.unshift('⛺ Tezgah kirası: −'+tl(r));
+  if(S.rep<35){S.rep+=4;S.ev.push('🙂 Pazarda adın yavaş yavaş düzeliyor (+4 itibar)')}
+  if(!S.upg.permit&&Math.random()<.18){S.money-=300;S.ev.push('🚨 Zabıta geldi, ruhsatsız tezgah cezası: −300₺')}
+  const keep=[];
+  for(const cp of S.complaints){
+    if(Math.random()<.5){
+      const pen=cp.knew?8:3;S.rep=clamp(S.rep-pen,0,100);S.money-=cp.price;
+      S.ev.push('😡 '+cp.who+' geri geldi: “Bu '+cp.n+' sahteymiş!” Parasını iade ettin (−'+tl(cp.price)+', −'+pen+' itibar)');
+    }else keep.push(cp);
+  }
+  S.complaints=keep.filter(()=>Math.random()<.5); // eski şikayetler zamanla unutulur
+  if(S.money>=GOAL&&!S.won){S.won=true;S.ev.push('🏆 25.000₺ biriktirdin! Kendi dükkanını açabilirsin!')}
+}
+function nextDay(){S.day++;newDay()}
+
+// ====== ÇİZİM ======
+const A=document.getElementById('app');
+function itemTags(it){
+  if(!it.seen)return '<span class="tag t-mid">❓ İncelenmedi</span>';
+  const c=COND[it.ci];
+  return '<span class="tag '+c.c+'">'+c.n+'</span>'+(it.fake?'<span class="tag t-fake">Replika</span>':'')+(it.gem?'<span class="tag t-gold">💎 Hazine</span>':'');
+}
+function valText(it){
+  const t=T(it);
+  return it.seen?'Gerçek değer ≈ <b>'+tl(r5(it.val))+'</b>':'Piyasa: '+tl(t.b[0])+' – '+tl(t.b[1]);
+}
+function hud(){
+  return '<div class="hud"><span class="pill">📅 Gün <b>'+S.day+'</b></span><span class="pill">💰 <b>'+tl(S.money)+'</b></span>'+
+  '<span class="pill">⭐ <b>'+S.rep+'</b></span><span class="pill">🔍 <b>'+S.lupa+'</b>/'+maxLupa()+'</span>'+
+  '<span class="pill">📦 <b>'+S.stock.length+'</b>/'+maxStock()+'</span></div>';
+}
+function stallView(){
+  return '<div class="stall"><div class="awning"></div><div class="table">'+
+    (S.stock.length?S.stock.map(x=>'<span title="'+T(x).n+'">'+T(x).i+'</span>').join(''):'<span class="small">Tezgah boş</span>')+
+  '</div></div>';
+}
+function render(){
+  let h=hud();
+  if(S.phase==='buy'){
+    h+='<h2>☀️ Sabah: Mal toplama</h2><p class="sub">Ucuza al, lupayla incele, hazineyi kaçırma. Hedef: '+tl(GOAL)+' biriktir, dükkan aç.</p>';
+    if(S.won)h+='<div class="banner">🏆 Hedefe ulaştın! Dükkan sahibisin. İstersen oynamaya devam et.</div>';
+    h+='<div class="tabs"><button class="'+(S.tab==='buy'?'':'w')+'" data-a="tab" data-v="buy">🛒 Teklifler ('+S.offers.length+')</button>'+
+       '<button class="'+(S.tab==='stock'?'':'w')+'" data-a="tab" data-v="stock">📦 Stok ('+S.stock.length+')</button>'+
+       '<button class="'+(S.tab==='upg'?'':'w')+'" data-a="tab" data-v="upg">⬆️ Geliştir</button></div>';
+    if(S.tab==='buy'){
+      if(!S.offers.length)h+='<div class="empty">Bugünlük teklif kalmadı.</div>';
+      for(const it of S.offers){const t=T(it);
+        h+='<div class="card"><div class="row"><div class="icon">'+t.i+'</div><div class="grow"><div class="name">'+t.n+'</div>'+
+        '<div class="small">'+it.src+' · '+valText(it)+'</div>'+itemTags(it)+'</div></div>'+
+        '<div class="quote">“'+it.q+'”</div>'+
+        '<div class="btns"><button class="w" data-a="insp" data-v="'+it.uid+'" '+(it.seen||S.lupa<=0?'disabled':'')+'>🔍 İncele</button>'+
+        '<button class="y" data-a="hag" data-v="'+it.uid+'" '+(it.haggled?'disabled':'')+'>🤏 %30 indir</button>'+
+        '<button class="g flex1" data-a="buy" data-v="'+it.uid+'">Al · '+tl(it.ask)+'</button></div></div>';
+      }
+    }else if(S.tab==='stock'){
+      h+=stallView();
+      if(!S.stock.length)h+='<div class="empty">Stokta mal yok.</div>';
+      for(const it of S.stock){const t=T(it);
+        h+='<div class="card"><div class="row"><div class="icon">'+t.i+'</div><div class="grow"><div class="name">'+t.n+'</div>'+
+        '<div class="small">Alış: '+tl(it.cost)+' · '+valText(it)+'</div>'+itemTags(it)+'</div>'+
+        (it.seen?'':'<button class="w" data-a="insp2" data-v="'+it.uid+'" '+(S.lupa<=0?'disabled':'')+'>🔍</button>')+'</div></div>';
+      }
+    }else{
+      for(const u of UPG){const lv=S.upg[u.id],mx=lv>=u.costs.length;
+        h+='<div class="card"><div class="row"><div class="icon">'+u.i+'</div><div class="grow"><div class="name">'+u.n+' <span class="small">Sv. '+lv+'/'+u.costs.length+'</span></div>'+
+        '<div class="small">'+u.d+'</div></div><button class="g" data-a="upg" data-v="'+u.id+'" '+(mx?'disabled':'')+'>'+(mx?'Tamam':tl(u.costs[lv]))+'</button></div></div>';
+      }
+      h+='<p class="sub">Günlük tezgah kirası: '+tl(rent())+'</p>';
+    }
+    h+='<button class="big r" data-a="open">⛺ Tezgahı aç ('+S.stock.length+' mal)</button>';
+  }
+  else if(S.phase==='sell'&&S.cust){
+    const c=S.cust,it=custItem()||{},t=it.t!=null?T(it):{n:'?',i:'❔'};
+    h+='<h2>🛍️ Pazar kuruldu</h2><p class="sub">Sırada '+S.queue+' müşteri daha var.</p>'+stallView();
+    h+='<div class="card"><div class="cust"><div class="face">'+c.face+'</div><div class="grow"><div class="name">'+c.name+'</div>'+
+       '<div class="small">'+(c.done?'':'Sabır: <span class="hearts">'+'❤️'.repeat(Math.max(0,c.pat))+'🤍'.repeat(Math.max(0,c.patMax-c.pat))+'</span>')+'</div>'+
+       '<div class="bubble">'+c.line+'</div></div></div>';
+    if(it.uid||c.done){
+      h+='<div class="row" style="margin-top:10px"><div class="icon">'+t.i+'</div><div class="grow"><div class="name">'+t.n+'</div>'+(it.uid?itemTags(it):'')+'</div></div>';
+    }
+    if(!c.done){
+      h+='<div class="info"><div>Alış fiyatın<b>'+tl(it.cost)+'</b></div><div>'+(it.seen?'Gerçek değer':'Piyasa aralığı')+'<b>'+(it.seen?tl(it.val):tl(t.b[0])+'–'+tl(t.b[1]))+'</b></div></div>';
+      h+='<div class="offer">'+tl(c.offer)+'<small>Müşterinin teklifi</small></div>';
+      const lo=c.offer,hi=Math.max(r5(c.offer*3),c.offer+50),def=c.last?Math.max(lo,r5(c.last*.92)):r5(c.offer*1.6);
+      h+='<input type="range" id="sl" min="'+lo+'" max="'+hi+'" step="5" value="'+Math.min(hi,def)+'">'+
+         '<div class="counter"><span>Senin fiyatın</span><b id="slv">'+tl(Math.min(hi,def))+'</b></div>'+
+         '<div class="btns"><button class="g flex1" data-a="acc">✅ Kabul ('+tl(c.offer)+')</button><button class="flex1" data-a="ctr">💬 Bu fiyatı söyle</button></div>'+
+         '<div class="btns">'+(it.fake&&it.seen&&!c.told&&!CTYPES[c.tk].expert?'<button class="y flex1" data-a="tell">🤝 Replika olduğunu söyle</button>':'')+
+         '<button class="r flex1" data-a="rej">🙅 Gönder</button></div>';
+    }else{
+      h+='<div class="result">'+c.result+'</div><button class="big" data-a="next">'+(S.queue>0&&S.stock.length?'Sıradaki müşteri →':'Günü bitir →')+'</button>';
+    }
+    h+='</div>';
+    if(S.sales.length)h+='<div class="log">Bugün: '+S.sales.length+' satış, '+tl(S.sales.reduce((a,s)=>a+s.price,0))+' ciro</div>';
+  }
+  else if(S.phase==='sum'){
+    const ciro=S.sales.reduce((a,s)=>a+s.price,0),kar=S.sales.reduce((a,s)=>a+s.price-s.cost,0);
+    h+='<h2>🌙 Gün '+S.day+' bitti</h2><p class="sub">Tezgahı topladın, hesap zamanı.</p>';
+    h+='<div class="card">'+(S.sales.length?S.sales.map(s=>'<div class="sum-line"><span>'+s.i+' '+s.n+' <span class="small">→ '+s.who+'</span></span><span class="'+(s.price>=s.cost?'pos':'neg')+'">'+tl(s.price)+'</span></div>').join(''):'<div class="empty">Bugün hiç satış yapamadın.</div>')+
+       '<div class="sum-line"><span>Ciro</span><b>'+tl(ciro)+'</b></div><div class="sum-line"><span>Satılan malların kârı</span><b class="'+(kar>=0?'pos':'neg')+'">'+(kar>=0?'+':'')+tl(kar)+'</b></div></div>';
+    if(S.ev.length)h+='<div class="card">'+S.ev.map(e=>'<div class="sum-line"><span>'+e+'</span></div>').join('')+'</div>';
+    if(S.money<0&&!S.stock.length)h+='<div class="banner">💸 Batan esnaf! Borca girdin ve elinde mal kalmadı.</div><button class="big r" data-a="reset">Baştan başla</button>';
+    else h+='<button class="big g" data-a="nextday">☀️ Yeni gün</button>';
+  }
+  h+='<button class="reset" data-a="reset">Kaydı sıfırla</button>';
+  A.innerHTML=h;save();
+  const sl=document.getElementById('sl');
+  if(sl)sl.oninput=()=>{document.getElementById('slv').textContent=tl(+sl.value)};
+}
+let tt;
+function toast(m){clearTimeout(tt);let d=document.querySelector('.toast');if(d)d.remove();d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);tt=setTimeout(()=>d.remove(),2600)}
+
+A.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const a=b.dataset.a,v=b.dataset.v,n=+v;
+  switch(a){
+    case 'tab':S.tab=v;break;
+    case 'insp':inspect(n,'offers');break;
+    case 'insp2':inspect(n,'stock');break;
+    case 'hag':haggleSeller(n);break;
+    case 'buy':buy(n);break;
+    case 'upg':buyUpg(v);break;
+    case 'open':openStall();break;
+    case 'acc':deal(S.cust.offer);break;
+    case 'ctr':counter(+document.getElementById('sl').value);break;
+    case 'tell':tellFake();break;
+    case 'rej':leave(false);break;
+    case 'next':nextCust();break;
+    case 'nextday':nextDay();break;
+    case 'reset':if(confirm('Kayıt silinsin mi?')){S=fresh();newDay();}break;
+  }
+  render();
+});
+
+S=load();
+if(!S||!S.upg){S=fresh();newDay()}
+if(S.phase==='sell'&&!S.cust)nextCust();
+render();
+</script>
+</body>
+</html>
